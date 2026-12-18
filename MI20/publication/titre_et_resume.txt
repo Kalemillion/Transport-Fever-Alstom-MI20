@@ -1,0 +1,63 @@
+[fr]
+TITRE : MI20 - RER B | Île-de-France (7 voitures, intérieur complet)
+RÉSUMÉ : Le nouveau MI20 du RER B en rame complète de 7 voitures : livrées commerciale et « Train d'essai », intérieur complet sur deux niveaux, girouette dynamique.
+
+[en]
+TITRE : MI20 - RER B | Paris region (7 cars, full interior)
+RÉSUMÉ : Paris RER B's new MI20 as a full 7-car unit: commercial and "Train d'essai" (test train) liveries, full two-level interior, dynamic destination display.
+
+[de]
+TITRE : MI20 - RER B | Île-de-France (7 Wagen, komplette Innenausstattung)
+RÉSUMÉ : Der neue MI20 der Pariser RER B als kompletter 7-teiliger Zug: Lackierungen Linienbetrieb und „Train d'essai“ (Testzug), komplette zweistöckige Innenausstattung, dynamische Zielanzeige.
+
+[es]
+TITRE : MI20 - RER B | Île-de-France (7 coches, interior completo)
+RÉSUMÉ : El nuevo MI20 del RER B de París como unidad completa de 7 coches: libreas comercial y «Train d'essai» (tren de pruebas), interior completo de dos pisos, indicador de destino dinámico.
+
+[it]
+TITRE : MI20 - RER B | Île-de-France (7 carrozze, interni completi)
+RÉSUMÉ : Il nuovo MI20 della RER B di Parigi in composizione completa di 7 carrozze: livree commerciale e «Train d'essai» (treno di prova), interni completi su due piani, indicatore di destinazione dinamico.
+
+[nl]
+TITRE : MI20 - RER B | Île-de-France (7 rijtuigen, volledig interieur)
+RÉSUMÉ : De nieuwe MI20 van de Parijse RER B als volledig treinstel van 7 rijtuigen: reizigers- en „Train d'essai“-kleurstelling (testtrein), volledig dubbeldeks interieur, dynamische bestemmingsaanduiding.
+
+[pl]
+TITRE : MI20 - RER B | Île-de-France (7 wagonów, pełne wnętrze)
+RÉSUMÉ : Nowy MI20 paryskiej linii RER B jako kompletny skład 7 wagonów: malowania liniowe i „Train d'essai” (pociąg testowy), pełne piętrowe wnętrze, dynamiczny wyświetlacz kierunku.
+
+[pt_BR]
+TITRE : MI20 - RER B | Île-de-France (7 carros, interior completo)
+RÉSUMÉ : O novo MI20 do RER B de Paris como trem completo de 7 carros: pinturas comercial e "Train d'essai" (trem de testes), interior completo de dois andares, letreiro de destino dinâmico.
+
+[pt]
+TITRE : MI20 - RER B | Île-de-France (7 carruagens, interior completo)
+RÉSUMÉ : O novo MI20 do RER B de Paris como unidade completa de 7 carruagens: pinturas comercial e «Train d'essai» (comboio de ensaios), interior completo de dois pisos, indicador de destino dinâmico.
+
+[tr]
+TITRE : MI20 - RER B | Île-de-France (7 vagon, tam iç mekân)
+RÉSUMÉ : Paris RER B hattının yeni MI20'si 7 vagonluk tam set olarak: ticari ve "Train d'essai" (test treni) boyaları, iki katlı tam iç mekân, dinamik hedef göstergesi.
+
+[ru]
+TITRE : MI20 - RER B | Иль-де-Франс (7 вагонов, полный интерьер)
+RÉSUMÉ : Новый MI20 парижской линии RER B полным составом из 7 вагонов: коммерческая окраска и окраска «Train d'essai» (опытный поезд), полный двухэтажный интерьер, динамический указатель маршрута.
+
+[cs]
+TITRE : MI20 - RER B | Île-de-France (7 vozů, kompletní interiér)
+RÉSUMÉ : Nový MI20 pařížské linky RER B jako kompletní sedmivozová souprava: nátěry pro provoz a „Train d'essai“ (zkušební vlak), kompletní patrový interiér, dynamický cílový panel.
+
+[ja]
+TITRE : MI20 - RER B | イル＝ド＝フランス（7両編成・内装完備）
+RÉSUMÉ : パリRER B線の新型MI20を7両編成で再現：営業塗装と「Train d'essai」（試運転）塗装、2階建ての内装完備、可変式行先表示。
+
+[ko]
+TITRE : MI20 - RER B | 일드프랑스 (7량, 실내 완비)
+RÉSUMÉ : 파리 RER B선의 신형 MI20을 7량 완전 편성으로: 영업 도색과 "Train d'essai"(시운전) 도색, 2층 실내 완비, 가변식 행선 표시.
+
+[zh_CN]
+TITRE : MI20 - RER B | 法兰西岛（7节编组，完整内饰）
+RÉSUMÉ : 巴黎RER B线全新MI20，完整7节编组：商业涂装与“Train d'essai”（试验列车）涂装，完整双层内饰，动态终点站显示屏。
+
+[zh_TW]
+TITRE : MI20 - RER B | 法蘭西島（7節編組，完整內裝）
+RÉSUMÉ : 巴黎RER B線全新MI20，完整7節編組：營運塗裝與「Train d'essai」（試驗列車）塗裝，完整雙層內裝，動態終點站顯示幕。

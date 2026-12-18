@@ -1,0 +1,10 @@
+# Python
+__pycache__/
+*.pyc
+
+# Fichiers temporaires des scripts
+_j.lua
+_b.lua
+
+# Projets LosslessCut
+*.llc
