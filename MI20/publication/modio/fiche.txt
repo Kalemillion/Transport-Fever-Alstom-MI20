@@ -1,5 +1,0 @@
-Nom : MI20
-Résumé : The future RER B train by Alstom and CAF, replacing the MI79 and MI84 from 2029.
-Étiquettes : Multiple Unit
-Version : 1.0
-Page : https://mod.io/g/transportfever3/m/mi20

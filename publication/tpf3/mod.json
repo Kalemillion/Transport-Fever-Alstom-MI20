@@ -1,0 +1,9 @@
+{
+    "modId": "kalemillion_alstom_mi20",
+    "revision": 2,
+    "runScript": {
+        "fileName": "kalemillion_alstom_mi20::/mod.script@runFn"
+    },
+    "severityAdd": "None",
+    "severityRemove": "Warning"
+}

@@ -1,0 +1,98 @@
+{
+  "en": {
+    "VEHICLE_TRAIN_MI20_TEST_NAME": "MI20 Test train",
+    "VEHICLE_TRAIN_MI20_TEST_DESCRIPTION": "Before entering service, the first MI20 units ran on RER B in a test livery, recognisable by their pink banner and their doors closed to passengers.",
+    "VEHICLE_TRAIN_MI20_NAME": "MI20",
+    "VEHICLE_TRAIN_MI20_DESCRIPTION": "Built by Alstom and CAF to replace the MI79 and MI84 of RER B, these seven-car units, three of them double-deck, can carry more than a thousand passengers."
+  },
+  "fr": {
+    "VEHICLE_TRAIN_MI20_TEST_NAME": "MI20 Train d'essai",
+    "VEHICLE_TRAIN_MI20_TEST_DESCRIPTION": "Avant leur mise en service, les premières MI20 ont circulé sur le RER B en livrée d'essai, reconnaissables à leur bandeau rose et à leurs portes interdites à la montée.",
+    "VEHICLE_TRAIN_MI20_NAME": "MI20",
+    "VEHICLE_TRAIN_MI20_DESCRIPTION": "Construites par Alstom et CAF pour remplacer les MI79 et MI84 du RER B, ces rames de sept voitures, dont trois à deux niveaux, peuvent transporter plus de mille voyageurs."
+  },
+  "de": {
+    "VEHICLE_TRAIN_MI20_TEST_NAME": "MI20 Testzug",
+    "VEHICLE_TRAIN_MI20_TEST_DESCRIPTION": "Vor ihrer Inbetriebnahme fuhren die ersten MI20 in einer Testlackierung auf der RER B, erkennbar am rosa Band und an den für Fahrgäste gesperrten Türen.",
+    "VEHICLE_TRAIN_MI20_NAME": "MI20",
+    "VEHICLE_TRAIN_MI20_DESCRIPTION": "Von Alstom und CAF gebaut, um die MI79 und MI84 der RER B zu ersetzen, befördern diese siebenteiligen Züge, drei Wagen davon doppelstöckig, mehr als tausend Fahrgäste."
+  },
+  "es": {
+    "VEHICLE_TRAIN_MI20_TEST_NAME": "MI20 Tren de pruebas",
+    "VEHICLE_TRAIN_MI20_TEST_DESCRIPTION": "Antes de entrar en servicio, las primeras MI20 circularon por el RER B con una librea de pruebas, reconocibles por su franja rosa y sus puertas cerradas al público.",
+    "VEHICLE_TRAIN_MI20_NAME": "MI20",
+    "VEHICLE_TRAIN_MI20_DESCRIPTION": "Construidas por Alstom y CAF para sustituir a los MI79 y MI84 del RER B, estas unidades de siete coches, tres de ellos de dos pisos, pueden llevar más de mil viajeros."
+  },
+  "it": {
+    "VEHICLE_TRAIN_MI20_TEST_NAME": "MI20 Treno di prova",
+    "VEHICLE_TRAIN_MI20_TEST_DESCRIPTION": "Prima dell'entrata in servizio, le prime MI20 hanno circolato sulla RER B in livrea di prova, riconoscibili dalla fascia rosa e dalle porte chiuse ai passeggeri.",
+    "VEHICLE_TRAIN_MI20_NAME": "MI20",
+    "VEHICLE_TRAIN_MI20_DESCRIPTION": "Costruiti da Alstom e CAF per sostituire gli MI79 e MI84 della RER B, questi convogli di sette carrozze, tre delle quali a due piani, trasportano oltre mille passeggeri."
+  },
+  "nl": {
+    "VEHICLE_TRAIN_MI20_TEST_NAME": "MI20 Testtrein",
+    "VEHICLE_TRAIN_MI20_TEST_DESCRIPTION": "Voor hun indienststelling reden de eerste MI20's op de RER B in een testkleurstelling, herkenbaar aan de roze band en de voor reizigers gesloten deuren.",
+    "VEHICLE_TRAIN_MI20_NAME": "MI20",
+    "VEHICLE_TRAIN_MI20_DESCRIPTION": "Gebouwd door Alstom en CAF ter vervanging van de MI79 en MI84 van de RER B, vervoeren deze treinstellen van zeven rijtuigen, waarvan drie dubbeldeks, meer dan duizend reizigers."
+  },
+  "pl": {
+    "VEHICLE_TRAIN_MI20_TEST_NAME": "MI20 Pociąg testowy",
+    "VEHICLE_TRAIN_MI20_TEST_DESCRIPTION": "Przed wejściem do służby pierwsze MI20 kursowały po RER B w malowaniu testowym, rozpoznawalne po różowym pasie i drzwiach zamkniętych dla pasażerów.",
+    "VEHICLE_TRAIN_MI20_NAME": "MI20",
+    "VEHICLE_TRAIN_MI20_DESCRIPTION": "Zbudowane przez Alstom i CAF w miejsce MI79 i MI84 linii RER B, te siedmiowagonowe składy, z trzema wagonami piętrowymi, przewożą ponad tysiąc pasażerów."
+  },
+  "pt_BR": {
+    "VEHICLE_TRAIN_MI20_TEST_NAME": "MI20 Trem de testes",
+    "VEHICLE_TRAIN_MI20_TEST_DESCRIPTION": "Antes de entrar em serviço, os primeiros MI20 circularam no RER B com uma pintura de testes, reconhecíveis pela faixa rosa e pelas portas fechadas aos passageiros.",
+    "VEHICLE_TRAIN_MI20_NAME": "MI20",
+    "VEHICLE_TRAIN_MI20_DESCRIPTION": "Construídos pela Alstom e pela CAF para substituir os MI79 e MI84 do RER B, estes trens de sete carros, três deles de dois andares, levam mais de mil passageiros."
+  },
+  "pt": {
+    "VEHICLE_TRAIN_MI20_TEST_NAME": "MI20 Comboio de ensaios",
+    "VEHICLE_TRAIN_MI20_TEST_DESCRIPTION": "Antes de entrarem ao serviço, as primeiras MI20 circularam no RER B com uma pintura de ensaios, reconhecíveis pela faixa cor-de-rosa e pelas portas fechadas aos passageiros.",
+    "VEHICLE_TRAIN_MI20_NAME": "MI20",
+    "VEHICLE_TRAIN_MI20_DESCRIPTION": "Construídas pela Alstom e pela CAF para substituir os MI79 e MI84 do RER B, estas unidades de sete carruagens, três delas de dois pisos, transportam mais de mil passageiros."
+  },
+  "tr": {
+    "VEHICLE_TRAIN_MI20_TEST_NAME": "MI20 Test treni",
+    "VEHICLE_TRAIN_MI20_TEST_DESCRIPTION": "Hizmete girmeden önce ilk MI20'ler RER B hattında pembe şeritleri ve yolculara kapalı kapılarıyla tanınan bir test boyasıyla çalıştı.",
+    "VEHICLE_TRAIN_MI20_NAME": "MI20",
+    "VEHICLE_TRAIN_MI20_DESCRIPTION": "RER B hattının MI79 ve MI84 trenlerinin yerini almak üzere Alstom ve CAF tarafından üretilen, üçü iki katlı yedi vagonlu bu setler binden fazla yolcu taşıyabilir."
+  },
+  "ru": {
+    "VEHICLE_TRAIN_MI20_TEST_NAME": "MI20 Опытный поезд",
+    "VEHICLE_TRAIN_MI20_TEST_DESCRIPTION": "До ввода в эксплуатацию первые MI20 курсировали по линии RER B в опытной окраске, с розовой полосой и закрытыми для пассажиров дверями.",
+    "VEHICLE_TRAIN_MI20_NAME": "MI20",
+    "VEHICLE_TRAIN_MI20_DESCRIPTION": "Построенные Alstom и CAF на замену MI79 и MI84 линии RER B, эти семивагонные составы, три вагона которых двухэтажные, перевозят более тысячи пассажиров."
+  },
+  "cs": {
+    "VEHICLE_TRAIN_MI20_TEST_NAME": "MI20 Zkušební vlak",
+    "VEHICLE_TRAIN_MI20_TEST_DESCRIPTION": "Před uvedením do provozu jezdily první MI20 po RER B ve zkušebním nátěru, poznatelné podle růžového pruhu a dveří zavřených pro cestující.",
+    "VEHICLE_TRAIN_MI20_NAME": "MI20",
+    "VEHICLE_TRAIN_MI20_DESCRIPTION": "Soupravy o sedmi vozech, z nichž tři jsou patrové, postavily Alstom a CAF jako náhradu MI79 a MI84 linky RER B; pojmou přes tisíc cestujících."
+  },
+  "ja": {
+    "VEHICLE_TRAIN_MI20_TEST_NAME": "MI20 試運転列車",
+    "VEHICLE_TRAIN_MI20_TEST_DESCRIPTION": "営業運転開始前、最初のMI20はピンクの帯と乗車できない扉が目印の試験塗装でRER Bを走行しました。",
+    "VEHICLE_TRAIN_MI20_NAME": "MI20",
+    "VEHICLE_TRAIN_MI20_DESCRIPTION": "RER BのMI79とMI84を置き換えるためアルストムとCAFが製造した7両編成（うち3両は2階建て）で、1,000人以上の乗客を運べます。"
+  },
+  "ko": {
+    "VEHICLE_TRAIN_MI20_TEST_NAME": "MI20 시운전 열차",
+    "VEHICLE_TRAIN_MI20_TEST_DESCRIPTION": "영업 운행 전, 최초의 MI20은 분홍색 띠와 승차가 금지된 출입문이 특징인 시험 도색으로 RER B를 달렸습니다.",
+    "VEHICLE_TRAIN_MI20_NAME": "MI20",
+    "VEHICLE_TRAIN_MI20_DESCRIPTION": "RER B의 MI79와 MI84를 대체하기 위해 알스톰과 CAF가 제작한 7량 편성(그중 3량은 2층) 열차로, 1,000명 이상의 승객을 수송할 수 있습니다."
+  },
+  "zh_CN": {
+    "VEHICLE_TRAIN_MI20_TEST_NAME": "MI20 试验列车",
+    "VEHICLE_TRAIN_MI20_TEST_DESCRIPTION": "投入运营之前，首批MI20以试验涂装在RER B上运行，粉色色带和禁止乘客上车的车门是其标志。",
+    "VEHICLE_TRAIN_MI20_NAME": "MI20",
+    "VEHICLE_TRAIN_MI20_DESCRIPTION": "由阿尔斯通和CAF制造，用于取代RER B的MI79和MI84。每列七节车厢，其中三节为双层，可载客一千余人。"
+  },
+  "zh_TW": {
+    "VEHICLE_TRAIN_MI20_TEST_NAME": "MI20 試驗列車",
+    "VEHICLE_TRAIN_MI20_TEST_DESCRIPTION": "投入營運之前，首批MI20以試驗塗裝在RER B上運行，粉紅色色帶與禁止乘客上車的車門是其特徵。",
+    "VEHICLE_TRAIN_MI20_NAME": "MI20",
+    "VEHICLE_TRAIN_MI20_DESCRIPTION": "由阿爾斯通與CAF製造，用以取代RER B的MI79與MI84。每列七節車廂，其中三節為雙層，可載客一千餘人。"
+  }
+}
