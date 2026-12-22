@@ -194,6 +194,7 @@ DOTO=json.load(open(gsrc+'/doto.json')); COP=json.load(open(gsrc+'/copies.json')
 # lit pyramid: the LEDs come on one after the other, every 110 ms
 ID_='{ 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, },'; ZE_=ID_.replace('1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1','0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0')
 def wani(n,ts,tr): wr(f'{B}/ani/{n}.ani','function data()\nreturn {\n\t\ttimes = { '+', '.join(map(str,ts))+', },\n\t\ttransfs = {\n\t\t\t'+'\n\t\t\t'.join(tr)+'\n\t\t},\n\t}\nend\n')
+wani('conducteur_on',[0,10],[trs((0,0,0))]*2); wani('conducteur_off',[0,10],['{ 0.001, 0, 0, 0, 0, 0.001, 0, 0, 0, 0, 0.001, 0, 0, 0, 0, 1, },']*2)      # constant poses: driver full size / shrunk to 1/1000 on his seat (invisible, matrix still invertible)
 for s_,n_ in ((1,'lft'),(-1,'rgt')):      # red light of the doors: out of the panel and back, every 300 ms
     keep('voyant_'+n_,geo.door_light(s_)); on_='{ 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, %.4f, 1, },'%(HZ-.04)      # straight down through the white panel, under its lens
     ts_=[v for k_ in range(4) for v in (900*k_+1,900*k_+450,900*k_+451,900*k_+900)]; wani('voyant_'+n_,[0]+ts_,[ZE_]+[on_,on_,ZE_,ZE_]*4)      # off: size zero      # slower: 0.45 s on, 0.45 s off
@@ -297,6 +298,7 @@ for k,L in L_.items():
             sh='::/vehicle/shared/ani/'; em='::/vehicle/train/emissive/'
             ch.append(node('headlights','headlights',mat='mat/mi20_headlights.mtl',an={f'front_forward_parts_{o}':f'{sh}front_forward_parts_{o}.ani' for o in ('off','on')},
                 kids=[node('pyramide','led_tout',mat='mat/mi20_feux.mtl')]))
+            ch.append({'animations':{f'front_forward_parts_{o}':{'params':{'id':f'ani/conducteur_{o}.ani'},'type':'FILE_REF'} for o in ('off','on')},'children':[],'name':'conducteur','transf':T(L/2-2.03,0,2.50)})      # driver seat group, pivot at the driver's eyes, 2.50 m above the rail (seat raised 0.20 m above the cab floor;  where Cockpit & Advanced Camera Views puts its cab view): shrunk to 1/1000 in place when this cab does not lead (not scaled to 0 like headlights: a camera on the seat would get a NaN position; not moved away: the camera would follow)
             if not lod and not inl:      # coupler's electric head: back when the nose is free (front of the train facing forward, or its back facing back), forward when coupled to another unit
                 for ev in ('front_forward','back_backward','inner_forward','inner_backward','front_backward','back_forward'):
                     ch.append(node('tete_'+ev,'tete_elec',T(0 if ev[:5]=='inner' or ev in ('front_backward','back_forward') else -face.ELEC),an={f'{ev}_parts_{o}':f'{sh}{ev}_parts_{o}.ani' for o in ('off','on')}))
@@ -339,7 +341,7 @@ for k,L in L_.items():
     md['railVehicle']={'config':{'axles':ax,'fakeBogies':[[{'group':'RootNode','offset':0,'position':L/2-d+SH} for d in PIV[k]]]*4}}      # one set per lod (the cars have four: 0-60, 60-150, 150-400, 400-1600 m), as the game's own Jakobs train (tgv_duplex, three lods)
     st=[{'animation':'sitting','group':f'{k}_interior','transf':[fx,fy,0,0,-fy,fx,0,0,0,0,1,0,x,y,z,1]} for x,y,z,fx,fy in seats[k]]      # relative to a node of RootNode, which already carries SH
     st+=[{'animation':'idle','group':f'{k}_interior','transf':[.95*fx,.95*fy,0,0,-.95*fy,.95*fx,0,0,0,0,.95,0,x,y,z,1]} for x,y,z,fx,fy in stand[k]]
-    if k=='lead': st.append({'animation':'driving_upright','crew':True,'group':'headlights','transf':T(L/2-2.03,0,CFL)})
+    if k=='lead': st.append({'animation':'driving_upright','crew':True,'group':'conducteur','transf':T(0,0,-1.15)})      # seat 1.15 m under the pivot: the camera mod puts its cab view 1.15 m above the seat, i.e. at 2.50 m      # RootNode, not headlights: that node is scaled to 0 at the rear end (front_forward_parts_off), and a camera placed on the driver seat (Cockpit & Advanced Camera Views, mod.io 6594891) then gets a NaN position and the game crashes
     md['seatProvider']={'crewModels':[],'drivingLicense':'RAIL','seats':st}; print(k,len(st),'seats')
     md['soundConfig']={'soundSet':{'name':MODID+'::/vehicle/train/mi20/sound/mi20_lead.snd' if k=='lead' else '::/vehicle/waggon/shared/sound/waggon_modern.snd'}}
     md['transformatorConfig']={'skipFromLod':4,'transformator':{'name':'::/vehicle/train/shared/default_train.trf'}}
@@ -493,19 +495,32 @@ os.makedirs(MOD+'/_metadata',exist_ok=True)
 from outils.mod.shop_texts import T as SHT
 BASE={NAME_KEY:'MI20 Test train',DESC:'Before entering service, the first MI20 units ran on RER B in a test livery, recognisable by their pink banner and their doors closed to passengers.',CDESC:'Built by Alstom and CAF to replace the MI79 and MI84 of RER B, these seven-car units, three of them double-deck, can carry more than a thousand passengers.'}
 STRINGS={l:{NAME_KEY:d[NAME_KEY],DESC:d[DESC],CNAME:'MI20',CDESC:d[CDESC]} for l,d in [('en',BASE)]+[(l,dict(zip((NAME_KEY,DESC,CDESC),v))) for l,v in SHT.items()]}
+PUB3=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','publication','tpf3')      # mod.io texts: those of the user, copied as they are, never regenerated
 with open(MOD+'/strings.json','w',encoding='utf8',newline='\n') as f_: json.dump(STRINGS,f_,ensure_ascii=False,indent='\t')
+for f_ in ('mod.json','strings.json'): shutil.copy(os.path.join(PUB3,f_),MOD+'/'+f_)
 shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)),'girouette','mod.script.lua'),MOD+'/content/mod.script.lua')      # labels at load time
 os.makedirs(B+'/fonts',exist_ok=True)      # dotted font of the displays (Doto, SIL OFL): label fonts are read from the folder of the models
 shutil.copy(os.path.join(gsrc,'doto.ttf'),B+'/fonts/doto.ttf'); [shutil.copy(os.path.join(gsrc,f'mi20_plaque_{n}.ttf'),B+f'/fonts/mi20plaque{n}.ttf') for n in (1,2,3,4)]      # lower case, as mod.io serves them      # plate behind a badge of n characters
 shutil.copy(os.path.join(gsrc,'ofl.txt'),B+'/fonts/ofl.txt')
-wr(MOD+'/mod.json',json.dumps({"modId":MODID,"revision":3,"runScript":{"fileName":MODID+"::/mod.script@runFn"},"severityAdd":"None","severityRemove":"Warning"},indent=4))
-wr(MOD+'/_metadata/modinfo.json',json.dumps({      # description and summary in English: mandatory (wiki TF3, Guidelines > Mod Metadata)
-  "authors":[{"name":"Kalem","role":"CREATOR"}],
-  "description":"The MI20, built by Alstom and CAF, is the new rolling stock of RER line B in the Paris region, set to replace the MI79 and MI84. Full 7-car unit, three of them double-deck, in commercial and \"Train d'essai\" (test train) liveries, with a full interior, dynamic destination display and animated doors. Unofficial fan creation.",
-  "name":"MI20 - RER B","summary":"Paris RER B's new MI20 as a full 7-car unit: commercial and \"Train d'essai\" (test train) liveries, full two-level interior, dynamic destination display.","tags":["Vehicle"],"url":""},ensure_ascii=False,indent=4))
+#wr(MOD+'/mod.json',json.dumps({"modId":MODID,"revision":3,"runScript":{"fileName":MODID+"::/mod.script@runFn"},"severityAdd":"None","severityRemove":"Warning"},indent=4))      # replaced by publication/tpf3/mod.json
+# mod.io page texts of TF3 (name, author, summary, multilingual description, tags): the user's published texts, copied as is
+os.makedirs(MOD+'/_metadata',exist_ok=True); shutil.copy(os.path.join(PUB3,'modinfo.json'),MOD+'/_metadata/modinfo.json')
 # icons and their cache: those of the published version (made in the game's model editor), kept in icons_jeu/
 _ij=os.path.join(os.path.dirname(os.path.abspath(__file__)),'icons_jeu')
 for f_ in os.listdir(_ij): shutil.copy(os.path.join(_ij,f_),MOD+'/'+f_ if f_.endswith('.lua') else f'{B}/icons/{f_}')
+def cblend_icon(p):
+    """recolour mask of a shop icon, as the base game's: white where the vehicle colour goes (the IDFM blue of the band, nose and door
+    stripes, found by its hue), black elsewhere; small blue spots (IDFM logo letters, pictograms) stay black: the texture keeps them blue"""
+    from scipy import ndimage
+    a=np.asarray(Image.open(p).convert('RGBA'),np.float32)/255; r,g,b,al=np.moveaxis(a,-1,0); mx=a[...,:3].max(-1); d=np.maximum(mx-a[...,:3].min(-1),1e-6)
+    h=np.where(mx==b,4+(r-g)/d,np.where(mx==g,2+(b-r)/d,(g-b)/d))*60%360
+    m=(h>195)&(h<232)&(d/np.maximum(mx,1e-6)>.28)&(mx>.35)&(al>.5); H,W_=m.shape; lb,n=ndimage.label(m)
+    for i,sl in enumerate(ndimage.find_objects(lb),1):
+        if sl[0].stop-sl[0].start<.12*H and sl[1].stop-sl[1].start<.25*W_: m[lb==i]=False
+    return Image.fromarray((m*255).astype('uint8'),'L')
+from PIL import Image
+for f_ in os.listdir(f'{B}/icons'):
+    if f_.endswith('_cblend@2x.tga'): cblend_icon(f'{B}/icons/'+f_.replace('_cblend@2x','@2x')).save(f'{B}/icons/{f_}','TGA',orientation=-1)
 def index():
     c=MOD+'/content'
     fs=sorted(os.path.relpath(os.path.join(r,f),c).replace('\\','/') for r,_,x in os.walk(c) for f in x)

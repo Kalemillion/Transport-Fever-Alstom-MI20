@@ -30,7 +30,7 @@ def mtl3to2(t,name=''):
         return {'__version':'','order':0,'params':p,'type':ty}
     p['map_albedo']=smp(f['albedo'])
     if 'cblendDirtRust' in f:
-        p.update(color_blend={'albedoScales':[1],'colors':[[0,0,0]]},dirt_rust={'age':0,'dirtColor':[.22,.195,.165],'dirtOpacity':.03,'dirtScale':10,'rustColor':[.4,.26,.2],'rustOpacity':.45,'rustScale':3.95},
+        p.update(color_blend={'albedoScales':[1.2],'colors':[[0,0,0]]},dirt_rust={'age':0,'dirtColor':[.22,.195,.165],'dirtOpacity':.03,'dirtScale':10,'rustColor':[.4,.26,.2],'rustOpacity':.45,'rustScale':3.95},
           map_cblend_dirt_rust=smp(f['cblendDirtRust']),map_dirt=smp(f['dirt']),map_dirt_normal=smp(f['dirtNormal'],True),map_rust=smp(f['rust']),map_rust_normal=smp(f['rustNormal'],True))
         return {'__version':'','order':0,'params':p,'type':'PHYSICAL_NRML_MAP_CBLEND_DIRT'}
     return {'__version':'','order':0,'params':p,'type':'PHYSICAL_NRML_MAP'}
@@ -208,6 +208,7 @@ def export(g,OUT):
     for f in an: shutil.copy(f'{B}/ani/{f}',Pa)
     for m in mats: wr(f'{Pt}/{m}.mtl',data(mtl3to2(open(f'{B}/mat/{m}.mtl',encoding='utf8').read(),m)))
     for f in glob.glob(B+'/mat/tex/*.dds'): shutil.copy(f,Pd)
+    for f in ('mi20_glass','mi20c_glass'): shutil.copy(f"{g['TEX']}/tf2_{f}.dds",f'{Pd}/{f}.dds')      # glass lit at night by the DayNight Cycle mod (see textures.py)
     here=os.path.dirname(os.path.abspath(__file__))      # displays: label builder (models) and game script (train names)
     os.makedirs(os.path.dirname(f'{R}scripts/{GIR}'),exist_ok=True); shutil.copy(f'{here}/tf2_girouette.lua',f'{R}scripts/{GIR}.lua')
     os.makedirs(R+'config/game_script',exist_ok=True); shutil.copy(f'{here}/tf2_girouette_gs.lua',R+'config/game_script/kalemillion_mi20_girouette.lua')
@@ -229,6 +230,14 @@ def export(g,OUT):
         for pre in (('mi20','mi20c') if k in L_ else ('mi20',)):
             for a,d in (('icon_small','models_small'),('icon20','models_20')):
                 for s in ('','_cblend'): shutil.copy(f'{I}/{pre}_{k}_{a}{s}@2x.tga',f'{Pg}/{d}/{P}/{pre}_{k}{s}@2x.tga')
-    p=Image.open(g['MOD']+'/_metadata/0.png').convert('RGB'); p.resize((320,180),Image.LANCZOS).save(OUT+'/image_00.tga')
+    PUB2=os.path.join(here,'..','..','publication','tpf2')      # mod.io texts and image: those of the user, copied as they are, never regenerated
+    for f_ in ('mod.lua','strings.lua'): shutil.copy(os.path.join(PUB2,f_),OUT+'/'+f_)
+    shutil.copy(os.path.join(PUB2,'images','image_00.tga'),OUT+'/image_00.tga')
+    KEYS={'VEHICLE_TRAIN_MI20_TEST_DESCRIPTION':'VEHICLE_MULTIPLEUNIT_MI20_TEST_DESCRIPTION','VEHICLE_TRAIN_MI20_DESCRIPTION':'VEHICLE_MULTIPLEUNIT_MI20_DESCRIPTION',
+          'mi20_test_train_name':'VEHICLE_MULTIPLEUNIT_MI20_TEST_NAME','MI20':'VEHICLE_MULTIPLEUNIT_MI20_NAME'}      # keys of publication/tpf2/strings.lua
+    for f_ in glob.glob(R+'**/*.*',recursive=True):
+        if f_.endswith(('.mdl','.lua')):
+            t_=open(f_,encoding='utf8').read(); u_=re.sub(r'_\("([A-Za-z0-9_]+)"\)',lambda m:'_("%s")'%KEYS.get(m.group(1),m.group(1)),t_)
+            if u_!=t_: open(f_,'w',encoding='utf8',newline='\n').write(u_)
     print('TF2',len(used),'meshes',len(an),'animations',len(mats),'materials')
 

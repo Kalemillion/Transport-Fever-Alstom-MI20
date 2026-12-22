@@ -455,6 +455,14 @@ A_,O_=A,O; opc=opa.copy(); A,O=Ac,ImageDraw.Draw(opc); dd_=Strip('dbl',DBL)     
 for x_ in (-2.2,-.73,.73,2.2): dd_.window(DBL/2+x_,3.02,3.84,1.15)
 A,O=A_,O_
 glc=albc.copy(); glc.putalpha(opc); glc=glc.resize((2048,2048),Image.BOX); dds(glc,OUT+'/mi20c_glass.dds','DXT5',b'DXT5')
+# TF2 only: glass lifted to a dark blue-grey so that the night lighting of "DayNight Cycle, Dynamic Weather & Better Shaders"
+# (Krt, lighting.fs: vehicle glazing = glossy, bluish, linear blue 0.018-0.125) lights every window at night, not only the
+# commercial door panes; the game's own glass (linear blue 0.005) is too dark for it. Without that mod the glass is a little lighter.
+
+def night_glass(im,op,path):
+    a=np.asarray(im).copy(); m_=np.asarray(op)<230; a[m_]=np.maximum(a[m_],np.array((30,40,56),dtype=a.dtype))      # every see-through pixel
+    g_=Image.fromarray(a); g_.putalpha(op); dds(g_.resize((2048,2048),Image.BOX),path,'DXT5',b'DXT5')
+night_glass(alb,opa,OUT+'/tf2_mi20_glass.dds'); night_glass(albc,opc,OUT+'/tf2_mi20c_glass.dds')
 albc.save(OUT+'/preview_albedo_c.png'); dds(albc,OUT+'/mi20c_albedo.dds','DXT1',b'DXT1')
 dds(alb,OUT+'/mi20_albedo.dds','DXT1',b'DXT1'); dds(mga.resize((2048,2048),Image.LANCZOS),OUT+'/mi20_metal_gloss_ao.dds','DXT1',b'DXT1')      # halved: 1-2 % of pixels differ, fine gloss detail only
 dds(NRM.resize((2048,2048),Image.LANCZOS),OUT+'/mi20_normal.dds','BC5',b'BC5U'); dds(cdr.resize((1024,1024),Image.LANCZOS),OUT+'/mi20_cdr.dds','DXT1',b'DXT1')      # no visible difference measured
