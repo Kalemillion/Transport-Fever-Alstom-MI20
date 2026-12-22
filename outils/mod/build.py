@@ -524,6 +524,8 @@ for f_ in os.listdir(f'{B}/icons'):
 def index():
     c=MOD+'/content'
     fs=sorted(os.path.relpath(os.path.join(r,f),c).replace('\\','/') for r,_,x in os.walk(c) for f in x)
+    x_=[f for f in fs if re.search(r'passerelle|devnotes|notes\.',f,re.I) or f.endswith(('.lua','.tl','.json')) and re.search('kalemillion_passerelle|kalemillionNotes',open(f'{c}/{f}',encoding='utf8',errors='replace').read())]
+    if x_: raise SystemExit(f'development tool in the package (Passerelle, F1 notes), never published: {x_}')
     wr(MOD+'/_content.json',json.dumps({"archives":None,"files":fs},indent=4)); print(len(fs),'files')
 for k in L_:
     for e in ('','.blob'):
