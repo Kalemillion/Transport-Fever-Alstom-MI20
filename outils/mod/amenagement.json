@@ -1,0 +1,2756 @@
+{
+ "plan": "Disposition 1",
+ "date": "2026-12-23T14:41:43.761Z",
+ "voitures": {
+  "lead": [
+   {
+    "id": "lead-2",
+    "type": "barre3",
+    "d": 4.884,
+    "y": 0,
+    "niveau": "p",
+    "face": "avant"
+   },
+   {
+    "id": "lead-5",
+    "type": "ufr",
+    "d": 7.985,
+    "y": -0.925,
+    "niveau": "p",
+    "face": "avant"
+   },
+   {
+    "id": "lead-6",
+    "type": "ufr",
+    "d": 7.985,
+    "y": 0.925,
+    "niveau": "p",
+    "face": "avant"
+   },
+   {
+    "id": "lead-7",
+    "type": "siege_g",
+    "d": 8.87,
+    "y": -1.17,
+    "niveau": "p",
+    "face": "arriere",
+    "pose": "coffre"
+   },
+   {
+    "id": "lead-8",
+    "type": "siege_b",
+    "d": 9.997,
+    "y": -1.17,
+    "niveau": "p",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "lead-9",
+    "type": "siege_b",
+    "d": 10.537,
+    "y": -1.17,
+    "niveau": "p",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "lead-10",
+    "type": "siege_n",
+    "d": 11.663,
+    "y": -1.17,
+    "niveau": "p",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "lead-11",
+    "type": "siege_b",
+    "d": 12.203,
+    "y": -1.17,
+    "niveau": "p",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "lead-12",
+    "type": "siege_g",
+    "d": 13.335,
+    "y": -1.17,
+    "niveau": "p",
+    "face": "avant",
+    "pose": "coffre"
+   },
+   {
+    "id": "lead-13",
+    "type": "siege_n",
+    "d": 8.87,
+    "y": -0.68,
+    "niveau": "p",
+    "face": "arriere",
+    "pose": "coffre"
+   },
+   {
+    "id": "lead-14",
+    "type": "siege_r",
+    "d": 9.997,
+    "y": -0.68,
+    "niveau": "p",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "lead-15",
+    "type": "siege_r",
+    "d": 10.537,
+    "y": -0.68,
+    "niveau": "p",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "lead-16",
+    "type": "siege_b",
+    "d": 11.663,
+    "y": -0.68,
+    "niveau": "p",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "lead-17",
+    "type": "siege_g",
+    "d": 12.203,
+    "y": -0.68,
+    "niveau": "p",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "lead-18",
+    "type": "siege_r",
+    "d": 13.33,
+    "y": -0.68,
+    "niveau": "p",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "lead-19",
+    "type": "siege_n",
+    "d": 8.87,
+    "y": 0.68,
+    "niveau": "p",
+    "face": "arriere",
+    "pose": "coffre"
+   },
+   {
+    "id": "lead-20",
+    "type": "siege_r",
+    "d": 9.997,
+    "y": 0.68,
+    "niveau": "p",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "lead-21",
+    "type": "siege_r",
+    "d": 10.537,
+    "y": 0.68,
+    "niveau": "p",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "lead-22",
+    "type": "siege_g",
+    "d": 11.663,
+    "y": 0.68,
+    "niveau": "p",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "lead-23",
+    "type": "siege_b",
+    "d": 12.203,
+    "y": 0.68,
+    "niveau": "p",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "lead-24",
+    "type": "siege_r",
+    "d": 13.33,
+    "y": 0.68,
+    "niveau": "p",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "lead-25",
+    "type": "siege_g",
+    "d": 8.87,
+    "y": 1.17,
+    "niveau": "p",
+    "face": "arriere",
+    "pose": "coffre"
+   },
+   {
+    "id": "lead-26",
+    "type": "siege_b",
+    "d": 9.997,
+    "y": 1.17,
+    "niveau": "p",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "lead-27",
+    "type": "siege_b",
+    "d": 10.537,
+    "y": 1.17,
+    "niveau": "p",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "lead-28",
+    "type": "siege_n",
+    "d": 11.663,
+    "y": 1.17,
+    "niveau": "p",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "lead-29",
+    "type": "siege_n",
+    "d": 12.203,
+    "y": 1.17,
+    "niveau": "p",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "lead-30",
+    "type": "siege_g",
+    "d": 13.335,
+    "y": 1.17,
+    "niveau": "p",
+    "face": "avant",
+    "pose": "coffre"
+   },
+   {
+    "id": "lead-32",
+    "type": "siege_g",
+    "d": 17.06,
+    "y": -1.17,
+    "niveau": "p",
+    "face": "gauche",
+    "pose": "coffre"
+   },
+   {
+    "id": "lead-34",
+    "type": "siege_b",
+    "d": 17.52,
+    "y": -1.17,
+    "niveau": "p",
+    "face": "gauche",
+    "pose": "coffre"
+   },
+   {
+    "id": "lead-35",
+    "type": "barre1",
+    "d": 17.56,
+    "y": 0,
+    "niveau": "p",
+    "face": "avant"
+   },
+   {
+    "id": "lead-37",
+    "type": "siege_r",
+    "d": 16.6,
+    "y": -1.17,
+    "niveau": "p",
+    "face": "gauche",
+    "pose": "vide"
+   },
+   {
+    "id": "lead-39",
+    "type": "siege_r",
+    "d": 16.14,
+    "y": -1.17,
+    "niveau": "p",
+    "face": "gauche",
+    "pose": "vide"
+   },
+   {
+    "id": "lead-40",
+    "type": "siege_n",
+    "d": 6.15,
+    "y": 1.15,
+    "niveau": "p",
+    "face": "arriere",
+    "pose": "coffre"
+   },
+   {
+    "id": "n-my05qgt9-2",
+    "type": "cloison",
+    "d": 5.695,
+    "y": 1.215,
+    "niveau": "p",
+    "face": "avant",
+    "long": 0.2,
+    "larg": 0.45
+   },
+   {
+    "id": "n-my06cksy-5",
+    "type": "cloison",
+    "d": 13.7,
+    "y": -1.215,
+    "niveau": "p",
+    "face": "avant",
+    "long": 0.1,
+    "larg": 0.45
+   },
+   {
+    "id": "n-my06cw14-7",
+    "type": "cloison",
+    "d": 13.7,
+    "y": 1.215,
+    "niveau": "p",
+    "face": "avant",
+    "long": 0.1,
+    "larg": 0.45
+   },
+   {
+    "id": "n-my06f51h-12",
+    "type": "siege_b",
+    "d": 17.06,
+    "y": 1.17,
+    "niveau": "p",
+    "face": "droite",
+    "pose": "coffre"
+   },
+   {
+    "id": "n-my06f51h-13",
+    "type": "siege_n",
+    "d": 17.52,
+    "y": 1.17,
+    "niveau": "p",
+    "face": "droite",
+    "pose": "coffre"
+   },
+   {
+    "id": "n-my06f51h-14",
+    "type": "siege_r",
+    "d": 16.6,
+    "y": 1.17,
+    "niveau": "p",
+    "face": "droite",
+    "pose": "vide"
+   },
+   {
+    "id": "n-my06f51h-15",
+    "type": "siege_r",
+    "d": 16.14,
+    "y": 1.17,
+    "niveau": "p",
+    "face": "droite",
+    "pose": "vide"
+   },
+   {
+    "id": "lead-49",
+    "type": "barre1",
+    "d": 11.933,
+    "y": -0.434,
+    "niveau": "p",
+    "face": "avant"
+   },
+   {
+    "id": "lead-50",
+    "type": "barre1",
+    "d": 10.267,
+    "y": 0.434,
+    "niveau": "p",
+    "face": "avant"
+   },
+   {
+    "id": "n-my071p5l-1",
+    "type": "barre1",
+    "d": 6.984,
+    "y": 0,
+    "niveau": "p",
+    "face": "avant"
+   },
+   {
+    "id": "n-my072s82-3",
+    "type": "barre3",
+    "d": 14.795,
+    "y": 0,
+    "niveau": "p",
+    "face": "arriere"
+   },
+   {
+    "id": "n-my073lz6-6",
+    "type": "barre1",
+    "d": 16.24,
+    "y": 0,
+    "niveau": "p",
+    "face": "avant"
+   },
+   {
+    "id": "n-my077uvv-7",
+    "type": "barre1",
+    "d": 2.97,
+    "y": 1.49,
+    "niveau": "p",
+    "face": "avant"
+   },
+   {
+    "id": "n-my078dha-8",
+    "type": "barre1",
+    "d": 2.17,
+    "y": 1.49,
+    "niveau": "p",
+    "face": "avant"
+   },
+   {
+    "id": "n-my078icw-9",
+    "type": "barre1",
+    "d": 2.94,
+    "y": -1.5,
+    "niveau": "p",
+    "face": "avant"
+   },
+   {
+    "id": "n-my078icx-10",
+    "type": "barre1",
+    "d": 2.14,
+    "y": -1.5,
+    "niveau": "p",
+    "face": "avant"
+   },
+   {
+    "id": "n-my07mj3h-11",
+    "type": "barre1",
+    "d": 5.62,
+    "y": 1.28,
+    "niveau": "p",
+    "face": "avant"
+   },
+   {
+    "id": "n-my07otb7-15",
+    "type": "siege_n",
+    "d": 6.15,
+    "y": -1.15,
+    "niveau": "p",
+    "face": "arriere",
+    "pose": "coffre"
+   },
+   {
+    "id": "n-my07otb7-16",
+    "type": "cloison",
+    "d": 5.695,
+    "y": -1.215,
+    "niveau": "p",
+    "face": "avant",
+    "long": 0.2,
+    "larg": 0.45
+   },
+   {
+    "id": "n-my07otb7-17",
+    "type": "barre1",
+    "d": 5.61,
+    "y": -1.28,
+    "niveau": "p",
+    "face": "avant"
+   },
+   {
+    "id": "n-my07pj0m-18",
+    "type": "barre1",
+    "d": 5.894,
+    "y": -1.15,
+    "niveau": "p",
+    "face": "avant"
+   },
+   {
+    "id": "n-my07q7cj-20",
+    "type": "barre1",
+    "d": 5.894,
+    "y": 1.15,
+    "niveau": "p",
+    "face": "avant"
+   },
+   {
+    "id": "lead-52",
+    "type": "barre1",
+    "d": 8.63,
+    "y": -0.68,
+    "niveau": "p",
+    "face": "arriere"
+   },
+   {
+    "id": "lead-53",
+    "type": "barreU",
+    "d": 13.57,
+    "y": -0.68,
+    "niveau": "p",
+    "face": "avant"
+   },
+   {
+    "id": "lead-54",
+    "type": "barreU",
+    "d": 8.63,
+    "y": 0.68,
+    "niveau": "p",
+    "face": "arriere"
+   },
+   {
+    "id": "lead-55",
+    "type": "barre1",
+    "d": 13.57,
+    "y": 0.68,
+    "niveau": "p",
+    "face": "avant"
+   },
+   {
+    "id": "n-my07uk1p-1",
+    "type": "barreU",
+    "d": 10.267,
+    "y": -0.434,
+    "niveau": "p",
+    "face": "avant"
+   },
+   {
+    "id": "n-my07utte-2",
+    "type": "barreU",
+    "d": 11.933,
+    "y": 0.434,
+    "niveau": "p",
+    "face": "avant"
+   },
+   {
+    "id": "n-my07uy0u-3",
+    "type": "barreH",
+    "d": 7.404,
+    "y": 1.44,
+    "niveau": "p",
+    "face": "avant",
+    "long": 1.25,
+    "note": "un peu au-dessus du bas de la fenêtre, donc visible de l'éxtérieur. Accroché de part et d'autres de la fenêtre, sur le mur"
+   },
+   {
+    "id": "n-my07xcd2-5",
+    "type": "barreH",
+    "d": 7.404,
+    "y": -1.44,
+    "niveau": "p",
+    "face": "avant",
+    "long": 1.25,
+    "note": "un peu au-dessus du bas de la fenêtre, donc visible de l'éxtérieur. Accroché de part et d'autres de la fenêtre, sur le mur"
+   },
+   {
+    "id": "n-my07ya5b-6",
+    "type": "barre1",
+    "d": 13.74,
+    "y": 1.28,
+    "niveau": "p",
+    "face": "avant"
+   },
+   {
+    "id": "n-my07yjxg-7",
+    "type": "barre1",
+    "d": 13.74,
+    "y": -1.28,
+    "niveau": "p",
+    "face": "avant"
+   }
+  ],
+  "dbl": [
+   {
+    "id": "dbl-3",
+    "type": "barre",
+    "d": 12.595,
+    "y": 0.58,
+    "niveau": "p",
+    "face": "gauche"
+   },
+   {
+    "id": "dbl-4",
+    "type": "barre",
+    "d": 12.595,
+    "y": -0.58,
+    "niveau": "p",
+    "face": "gauche"
+   },
+   {
+    "id": "dbl-6",
+    "type": "siege_n",
+    "d": 0.63,
+    "y": -1.17,
+    "niveau": "p",
+    "face": "gauche",
+    "pose": "coffre"
+   },
+   {
+    "id": "dbl-8",
+    "type": "siege_b",
+    "d": 1.11,
+    "y": -1.17,
+    "niveau": "p",
+    "face": "gauche",
+    "pose": "coffre"
+   },
+   {
+    "id": "dbl-9",
+    "type": "siege_r",
+    "d": 14.3,
+    "y": 1.17,
+    "niveau": "p",
+    "face": "droite",
+    "pose": "vide"
+   },
+   {
+    "id": "dbl-10",
+    "type": "siege_r",
+    "d": 14.3,
+    "y": -1.17,
+    "niveau": "p",
+    "face": "gauche",
+    "pose": "vide"
+   },
+   {
+    "id": "dbl-11",
+    "type": "siege_r",
+    "d": 14.78,
+    "y": 1.17,
+    "niveau": "p",
+    "face": "droite",
+    "pose": "vide"
+   },
+   {
+    "id": "dbl-12",
+    "type": "siege_r",
+    "d": 14.78,
+    "y": -1.17,
+    "niveau": "p",
+    "face": "gauche",
+    "pose": "vide"
+   },
+   {
+    "id": "dbl-13",
+    "type": "barre1",
+    "d": 0.59,
+    "y": 0,
+    "niveau": "p",
+    "face": "avant"
+   },
+   {
+    "id": "dbl-14",
+    "type": "barre",
+    "d": 14.8,
+    "y": 0,
+    "niveau": "p",
+    "face": "avant"
+   },
+   {
+    "id": "dbl-15",
+    "type": "siege_g",
+    "d": 5.585,
+    "y": 0.27,
+    "niveau": "b",
+    "face": "arriere",
+    "pose": "coffre"
+   },
+   {
+    "id": "dbl-16",
+    "type": "siege_n",
+    "d": 5.585,
+    "y": -0.22,
+    "niveau": "h",
+    "face": "arriere",
+    "pose": "coffre"
+   },
+   {
+    "id": "dbl-17",
+    "type": "siege_g",
+    "d": 10.905,
+    "y": -0.27,
+    "niveau": "b",
+    "face": "avant",
+    "pose": "coffre"
+   },
+   {
+    "id": "dbl-18",
+    "type": "siege_n",
+    "d": 10.905,
+    "y": 0.22,
+    "niveau": "h",
+    "face": "avant",
+    "pose": "coffre"
+   },
+   {
+    "id": "dbl-19",
+    "type": "siege_b",
+    "d": 5.585,
+    "y": -1.17,
+    "niveau": "b",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "dbl-20",
+    "type": "siege_g",
+    "d": 6.425,
+    "y": -1.17,
+    "niveau": "b",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "dbl-21",
+    "type": "siege_b",
+    "d": 6.965,
+    "y": -1.17,
+    "niveau": "b",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "dbl-22",
+    "type": "siege_b",
+    "d": 7.975,
+    "y": -1.17,
+    "niveau": "b",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "dbl-23",
+    "type": "siege_n",
+    "d": 8.515,
+    "y": -1.17,
+    "niveau": "b",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "dbl-24",
+    "type": "siege_b",
+    "d": 9.525,
+    "y": -1.17,
+    "niveau": "b",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "dbl-25",
+    "type": "siege_b",
+    "d": 10.065,
+    "y": -1.17,
+    "niveau": "b",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "dbl-26",
+    "type": "siege_n",
+    "d": 10.905,
+    "y": -1.17,
+    "niveau": "b",
+    "face": "avant",
+    "pose": "coffre"
+   },
+   {
+    "id": "dbl-27",
+    "type": "siege_r",
+    "d": 6.965,
+    "y": -0.68,
+    "niveau": "b",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "dbl-28",
+    "type": "siege_n",
+    "d": 7.975,
+    "y": -0.68,
+    "niveau": "b",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "dbl-29",
+    "type": "siege_g",
+    "d": 8.515,
+    "y": -0.68,
+    "niveau": "b",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "dbl-30",
+    "type": "siege_r",
+    "d": 9.525,
+    "y": -0.68,
+    "niveau": "b",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "dbl-31",
+    "type": "siege_r",
+    "d": 10.065,
+    "y": -0.68,
+    "niveau": "b",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "dbl-32",
+    "type": "siege_b",
+    "d": 10.905,
+    "y": -0.68,
+    "niveau": "b",
+    "face": "avant",
+    "pose": "coffre"
+   },
+   {
+    "id": "dbl-33",
+    "type": "siege_b",
+    "d": 5.585,
+    "y": 0.68,
+    "niveau": "b",
+    "face": "arriere",
+    "pose": "coffre"
+   },
+   {
+    "id": "dbl-34",
+    "type": "siege_r",
+    "d": 6.425,
+    "y": 0.68,
+    "niveau": "b",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "dbl-35",
+    "type": "siege_r",
+    "d": 6.965,
+    "y": 0.68,
+    "niveau": "b",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "dbl-36",
+    "type": "siege_g",
+    "d": 7.975,
+    "y": 0.68,
+    "niveau": "b",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "dbl-37",
+    "type": "siege_n",
+    "d": 8.515,
+    "y": 0.68,
+    "niveau": "b",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "dbl-38",
+    "type": "siege_r",
+    "d": 9.525,
+    "y": 0.68,
+    "niveau": "b",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "dbl-39",
+    "type": "siege_n",
+    "d": 5.585,
+    "y": 1.17,
+    "niveau": "b",
+    "face": "arriere",
+    "pose": "coffre"
+   },
+   {
+    "id": "dbl-40",
+    "type": "siege_b",
+    "d": 6.425,
+    "y": 1.17,
+    "niveau": "b",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "dbl-41",
+    "type": "siege_b",
+    "d": 6.965,
+    "y": 1.17,
+    "niveau": "b",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "dbl-42",
+    "type": "siege_n",
+    "d": 7.975,
+    "y": 1.17,
+    "niveau": "b",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "dbl-43",
+    "type": "siege_b",
+    "d": 8.515,
+    "y": 1.17,
+    "niveau": "b",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "dbl-44",
+    "type": "siege_b",
+    "d": 9.525,
+    "y": 1.17,
+    "niveau": "b",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "dbl-45",
+    "type": "siege_g",
+    "d": 10.065,
+    "y": 1.17,
+    "niveau": "b",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "dbl-46",
+    "type": "siege_b",
+    "d": 10.905,
+    "y": 1.17,
+    "niveau": "b",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "dbl-47",
+    "type": "siege_g",
+    "d": 5.585,
+    "y": -1.12,
+    "niveau": "h",
+    "face": "arriere",
+    "pose": "coffre"
+   },
+   {
+    "id": "dbl-48",
+    "type": "siege_b",
+    "d": 6.51,
+    "y": -1.12,
+    "niveau": "h",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "dbl-49",
+    "type": "siege_b",
+    "d": 7.05,
+    "y": -1.12,
+    "niveau": "h",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "dbl-50",
+    "type": "siege_g",
+    "d": 7.975,
+    "y": -1.12,
+    "niveau": "h",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "dbl-51",
+    "type": "siege_n",
+    "d": 8.515,
+    "y": -1.12,
+    "niveau": "h",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "dbl-52",
+    "type": "siege_b",
+    "d": 9.44,
+    "y": -1.12,
+    "niveau": "h",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "dbl-53",
+    "type": "siege_g",
+    "d": 9.98,
+    "y": -1.12,
+    "niveau": "h",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "dbl-54",
+    "type": "siege_b",
+    "d": 10.905,
+    "y": -1.12,
+    "niveau": "h",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "dbl-55",
+    "type": "siege_b",
+    "d": 5.585,
+    "y": -0.66,
+    "niveau": "h",
+    "face": "arriere",
+    "pose": "coffre"
+   },
+   {
+    "id": "dbl-56",
+    "type": "siege_n",
+    "d": 6.51,
+    "y": -0.66,
+    "niveau": "h",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "dbl-57",
+    "type": "siege_b",
+    "d": 7.05,
+    "y": -0.66,
+    "niveau": "h",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "dbl-58",
+    "type": "siege_n",
+    "d": 7.975,
+    "y": -0.66,
+    "niveau": "h",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "dbl-59",
+    "type": "siege_b",
+    "d": 8.515,
+    "y": -0.66,
+    "niveau": "h",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "dbl-60",
+    "type": "siege_g",
+    "d": 9.44,
+    "y": -0.66,
+    "niveau": "h",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "dbl-61",
+    "type": "siege_g",
+    "d": 7.05,
+    "y": 0.66,
+    "niveau": "h",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "dbl-62",
+    "type": "siege_b",
+    "d": 7.975,
+    "y": 0.66,
+    "niveau": "h",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "dbl-63",
+    "type": "siege_n",
+    "d": 8.515,
+    "y": 0.66,
+    "niveau": "h",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "dbl-64",
+    "type": "siege_b",
+    "d": 9.44,
+    "y": 0.66,
+    "niveau": "h",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "dbl-65",
+    "type": "siege_n",
+    "d": 9.98,
+    "y": 0.66,
+    "niveau": "h",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "dbl-66",
+    "type": "siege_b",
+    "d": 10.905,
+    "y": 0.66,
+    "niveau": "h",
+    "face": "avant",
+    "pose": "coffre"
+   },
+   {
+    "id": "dbl-67",
+    "type": "siege_b",
+    "d": 5.585,
+    "y": 1.12,
+    "niveau": "h",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "dbl-68",
+    "type": "siege_g",
+    "d": 6.51,
+    "y": 1.12,
+    "niveau": "h",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "dbl-69",
+    "type": "siege_b",
+    "d": 7.05,
+    "y": 1.12,
+    "niveau": "h",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "dbl-70",
+    "type": "siege_n",
+    "d": 7.975,
+    "y": 1.12,
+    "niveau": "h",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "dbl-71",
+    "type": "siege_g",
+    "d": 8.515,
+    "y": 1.12,
+    "niveau": "h",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "dbl-72",
+    "type": "siege_b",
+    "d": 9.44,
+    "y": 1.12,
+    "niveau": "h",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "dbl-73",
+    "type": "siege_b",
+    "d": 9.98,
+    "y": 1.12,
+    "niveau": "h",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "dbl-74",
+    "type": "siege_g",
+    "d": 10.905,
+    "y": 1.12,
+    "niveau": "h",
+    "face": "avant",
+    "pose": "coffre"
+   },
+   {
+    "id": "dbl-75",
+    "type": "barre1",
+    "d": 8.245,
+    "y": -0.434,
+    "niveau": "b",
+    "face": "avant"
+   },
+   {
+    "id": "dbl-76",
+    "type": "barre1",
+    "d": 9.795,
+    "y": -0.434,
+    "niveau": "b",
+    "face": "avant"
+   },
+   {
+    "id": "dbl-77",
+    "type": "barre1",
+    "d": 6.695,
+    "y": 0.434,
+    "niveau": "b",
+    "face": "avant"
+   },
+   {
+    "id": "dbl-78",
+    "type": "barre1",
+    "d": 8.245,
+    "y": 0.434,
+    "niveau": "b",
+    "face": "avant"
+   },
+   {
+    "id": "dbl-79",
+    "type": "barre1",
+    "d": 6.78,
+    "y": -0.414,
+    "niveau": "h",
+    "face": "avant"
+   },
+   {
+    "id": "dbl-80",
+    "type": "barre1",
+    "d": 8.245,
+    "y": -0.414,
+    "niveau": "h",
+    "face": "avant"
+   },
+   {
+    "id": "dbl-81",
+    "type": "barre1",
+    "d": 8.245,
+    "y": 0.414,
+    "niveau": "h",
+    "face": "avant"
+   },
+   {
+    "id": "dbl-82",
+    "type": "barre1",
+    "d": 9.71,
+    "y": 0.414,
+    "niveau": "h",
+    "face": "avant"
+   },
+   {
+    "id": "dbl-83",
+    "type": "barreU",
+    "d": 6.725,
+    "y": -0.68,
+    "niveau": "b",
+    "face": "arriere"
+   },
+   {
+    "id": "dbl-86",
+    "type": "barreU",
+    "d": 9.765,
+    "y": 0.68,
+    "niveau": "b",
+    "face": "avant"
+   },
+   {
+    "id": "dbl-88",
+    "type": "barreU",
+    "d": 9.68,
+    "y": -0.66,
+    "niveau": "h",
+    "face": "avant"
+   },
+   {
+    "id": "dbl-89",
+    "type": "barreU",
+    "d": 6.81,
+    "y": 0.66,
+    "niveau": "h",
+    "face": "arriere"
+   },
+   {
+    "id": "n-my07zjyr-8",
+    "type": "siege_r",
+    "d": 1.57,
+    "y": -1.17,
+    "niveau": "p",
+    "face": "gauche",
+    "pose": "vide"
+   },
+   {
+    "id": "n-my07zjyr-9",
+    "type": "siege_r",
+    "d": 2.05,
+    "y": -1.17,
+    "niveau": "p",
+    "face": "gauche",
+    "pose": "vide"
+   },
+   {
+    "id": "n-my081fyk-10",
+    "type": "siege_b",
+    "d": 0.63,
+    "y": 1.17,
+    "niveau": "p",
+    "face": "droite",
+    "pose": "coffre"
+   },
+   {
+    "id": "n-my081fyk-11",
+    "type": "siege_g",
+    "d": 1.11,
+    "y": 1.17,
+    "niveau": "p",
+    "face": "droite",
+    "pose": "coffre"
+   },
+   {
+    "id": "n-my081fyk-12",
+    "type": "siege_r",
+    "d": 1.57,
+    "y": 1.17,
+    "niveau": "p",
+    "face": "droite",
+    "pose": "vide"
+   },
+   {
+    "id": "n-my081fyk-13",
+    "type": "siege_r",
+    "d": 2.05,
+    "y": 1.17,
+    "niveau": "p",
+    "face": "droite",
+    "pose": "vide"
+   },
+   {
+    "id": "n-my084se2-14",
+    "type": "barre1",
+    "d": 1.92,
+    "y": 0,
+    "niveau": "p",
+    "face": "avant"
+   },
+   {
+    "id": "n-my086o1r-15",
+    "type": "barre",
+    "d": 4.095,
+    "y": 0.58,
+    "niveau": "p",
+    "face": "gauche"
+   },
+   {
+    "id": "n-my086o1r-16",
+    "type": "barre",
+    "d": 4.095,
+    "y": -0.58,
+    "niveau": "p",
+    "face": "gauche"
+   },
+   {
+    "id": "n-my0877ne-17",
+    "type": "barre1",
+    "d": 4.53,
+    "y": 1.35,
+    "niveau": "p",
+    "face": "avant"
+   },
+   {
+    "id": "n-my089da2-20",
+    "type": "cloison",
+    "d": 4.91,
+    "y": 1.23,
+    "niveau": "p",
+    "face": "arriere",
+    "long": 0.75,
+    "larg": 0.42
+   },
+   {
+    "id": "n-my08ac9b-24",
+    "type": "cloison",
+    "d": 4.91,
+    "y": -1.23,
+    "niveau": "p",
+    "face": "arriere",
+    "long": 0.75,
+    "larg": 0.42
+   },
+   {
+    "id": "n-my08ady4-25",
+    "type": "barre1",
+    "d": 4.53,
+    "y": -1.35,
+    "niveau": "p",
+    "face": "avant"
+   },
+   {
+    "id": "n-my08eyw6-26",
+    "type": "barre1",
+    "d": 11.97,
+    "y": 1.35,
+    "niveau": "p",
+    "face": "avant"
+   },
+   {
+    "id": "n-my08eyw6-27",
+    "type": "barre1",
+    "d": 11.97,
+    "y": -1.35,
+    "niveau": "p",
+    "face": "avant"
+   },
+   {
+    "id": "n-my08f4ob-28",
+    "type": "barre1",
+    "d": 13.61,
+    "y": 1.35,
+    "niveau": "p",
+    "face": "avant"
+   },
+   {
+    "id": "n-my08f4ob-29",
+    "type": "barre1",
+    "d": 13.61,
+    "y": -1.35,
+    "niveau": "p",
+    "face": "avant"
+   }
+  ],
+  "sht": [
+   {
+    "id": "sht-1",
+    "type": "barre",
+    "d": 2.288,
+    "y": 0.58,
+    "niveau": "p",
+    "face": "gauche"
+   },
+   {
+    "id": "sht-2",
+    "type": "barre",
+    "d": 2.288,
+    "y": -0.58,
+    "niveau": "p",
+    "face": "gauche"
+   },
+   {
+    "id": "sht-3",
+    "type": "barre",
+    "d": 8.948,
+    "y": 0.58,
+    "niveau": "p",
+    "face": "gauche"
+   },
+   {
+    "id": "sht-4",
+    "type": "barre",
+    "d": 8.948,
+    "y": -0.58,
+    "niveau": "p",
+    "face": "gauche"
+   },
+   {
+    "id": "sht-5",
+    "type": "siege_b",
+    "d": 3.358,
+    "y": -1.17,
+    "niveau": "p",
+    "face": "arriere",
+    "pose": "coffre"
+   },
+   {
+    "id": "sht-6",
+    "type": "siege_n",
+    "d": 4.537,
+    "y": -1.17,
+    "niveau": "p",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "sht-7",
+    "type": "siege_b",
+    "d": 5.078,
+    "y": -1.17,
+    "niveau": "p",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "sht-8",
+    "type": "siege_b",
+    "d": 6.258,
+    "y": -1.17,
+    "niveau": "p",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "sht-9",
+    "type": "siege_n",
+    "d": 6.797,
+    "y": -1.17,
+    "niveau": "p",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "sht-10",
+    "type": "siege_g",
+    "d": 7.978,
+    "y": -1.17,
+    "niveau": "p",
+    "face": "avant",
+    "pose": "coffre"
+   },
+   {
+    "id": "sht-11",
+    "type": "siege_r",
+    "d": 3.358,
+    "y": -0.68,
+    "niveau": "p",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "sht-12",
+    "type": "siege_b",
+    "d": 4.537,
+    "y": -0.68,
+    "niveau": "p",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "sht-13",
+    "type": "siege_r",
+    "d": 5.078,
+    "y": -0.68,
+    "niveau": "p",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "sht-14",
+    "type": "siege_g",
+    "d": 6.258,
+    "y": -0.68,
+    "niveau": "p",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "sht-15",
+    "type": "siege_r",
+    "d": 6.797,
+    "y": -0.68,
+    "niveau": "p",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "sht-16",
+    "type": "siege_n",
+    "d": 7.978,
+    "y": -0.68,
+    "niveau": "p",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "sht-17",
+    "type": "siege_n",
+    "d": 3.358,
+    "y": 0.68,
+    "niveau": "p",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "sht-18",
+    "type": "siege_r",
+    "d": 4.537,
+    "y": 0.68,
+    "niveau": "p",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "sht-19",
+    "type": "siege_g",
+    "d": 5.078,
+    "y": 0.68,
+    "niveau": "p",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "sht-20",
+    "type": "siege_r",
+    "d": 6.258,
+    "y": 0.68,
+    "niveau": "p",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "sht-21",
+    "type": "siege_b",
+    "d": 6.797,
+    "y": 0.68,
+    "niveau": "p",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "sht-22",
+    "type": "siege_r",
+    "d": 7.978,
+    "y": 0.68,
+    "niveau": "p",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "sht-23",
+    "type": "siege_g",
+    "d": 3.358,
+    "y": 1.17,
+    "niveau": "p",
+    "face": "arriere",
+    "pose": "coffre"
+   },
+   {
+    "id": "sht-24",
+    "type": "siege_n",
+    "d": 4.537,
+    "y": 1.17,
+    "niveau": "p",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "sht-25",
+    "type": "siege_b",
+    "d": 5.078,
+    "y": 1.17,
+    "niveau": "p",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "sht-26",
+    "type": "siege_b",
+    "d": 6.258,
+    "y": 1.17,
+    "niveau": "p",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "sht-27",
+    "type": "siege_n",
+    "d": 6.797,
+    "y": 1.17,
+    "niveau": "p",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "sht-28",
+    "type": "siege_b",
+    "d": 7.978,
+    "y": 1.17,
+    "niveau": "p",
+    "face": "avant",
+    "pose": "coffre"
+   },
+   {
+    "id": "sht-29",
+    "type": "siege_r",
+    "d": 0.63,
+    "y": 1.17,
+    "niveau": "p",
+    "face": "droite",
+    "pose": "vide"
+   },
+   {
+    "id": "sht-30",
+    "type": "siege_r",
+    "d": 0.63,
+    "y": -1.17,
+    "niveau": "p",
+    "face": "gauche",
+    "pose": "vide"
+   },
+   {
+    "id": "sht-31",
+    "type": "siege_r",
+    "d": 1.11,
+    "y": 1.17,
+    "niveau": "p",
+    "face": "droite",
+    "pose": "vide"
+   },
+   {
+    "id": "sht-32",
+    "type": "siege_r",
+    "d": 1.11,
+    "y": -1.17,
+    "niveau": "p",
+    "face": "gauche",
+    "pose": "vide"
+   },
+   {
+    "id": "sht-33",
+    "type": "siege_r",
+    "d": 10.225,
+    "y": 1.17,
+    "niveau": "p",
+    "face": "droite",
+    "pose": "vide"
+   },
+   {
+    "id": "sht-34",
+    "type": "siege_r",
+    "d": 10.225,
+    "y": -1.17,
+    "niveau": "p",
+    "face": "gauche",
+    "pose": "vide"
+   },
+   {
+    "id": "sht-35",
+    "type": "siege_r",
+    "d": 10.705,
+    "y": 1.17,
+    "niveau": "p",
+    "face": "droite",
+    "pose": "vide"
+   },
+   {
+    "id": "sht-36",
+    "type": "siege_r",
+    "d": 10.705,
+    "y": -1.17,
+    "niveau": "p",
+    "face": "gauche",
+    "pose": "vide"
+   },
+   {
+    "id": "sht-37",
+    "type": "barre",
+    "d": 0.87,
+    "y": 0,
+    "niveau": "p",
+    "face": "avant"
+   },
+   {
+    "id": "sht-38",
+    "type": "barre",
+    "d": 10.465,
+    "y": 0,
+    "niveau": "p",
+    "face": "avant"
+   },
+   {
+    "id": "sht-39",
+    "type": "cloison",
+    "d": 3.033,
+    "y": -1.23,
+    "niveau": "p",
+    "face": "avant"
+   },
+   {
+    "id": "sht-40",
+    "type": "cloison",
+    "d": 3.033,
+    "y": 1.23,
+    "niveau": "p",
+    "face": "avant"
+   },
+   {
+    "id": "sht-41",
+    "type": "cloison",
+    "d": 8.303,
+    "y": -1.23,
+    "niveau": "p",
+    "face": "avant"
+   },
+   {
+    "id": "sht-42",
+    "type": "cloison",
+    "d": 8.303,
+    "y": 1.23,
+    "niveau": "p",
+    "face": "avant"
+   },
+   {
+    "id": "sht-43",
+    "type": "barreU",
+    "d": 4.808,
+    "y": -0.434,
+    "niveau": "p",
+    "face": "avant"
+   },
+   {
+    "id": "sht-44",
+    "type": "barre1",
+    "d": 6.527,
+    "y": -0.434,
+    "niveau": "p",
+    "face": "avant"
+   },
+   {
+    "id": "sht-45",
+    "type": "barre1",
+    "d": 4.808,
+    "y": 0.434,
+    "niveau": "p",
+    "face": "avant"
+   },
+   {
+    "id": "sht-46",
+    "type": "barreU",
+    "d": 6.527,
+    "y": 0.434,
+    "niveau": "p",
+    "face": "avant"
+   },
+   {
+    "id": "sht-47",
+    "type": "barreU",
+    "d": 3.118,
+    "y": -0.68,
+    "niveau": "p",
+    "face": "arriere"
+   },
+   {
+    "id": "sht-48",
+    "type": "barreU",
+    "d": 8.218,
+    "y": -0.68,
+    "niveau": "p",
+    "face": "avant"
+   },
+   {
+    "id": "sht-49",
+    "type": "barre1",
+    "d": 3.118,
+    "y": 0.68,
+    "niveau": "p",
+    "face": "arriere"
+   },
+   {
+    "id": "sht-50",
+    "type": "barre1",
+    "d": 8.218,
+    "y": 0.68,
+    "niveau": "p",
+    "face": "avant"
+   },
+   {
+    "id": "n-my08jdrr-30",
+    "type": "barre1",
+    "d": 2.993,
+    "y": 1.34,
+    "niveau": "p",
+    "face": "arriere"
+   },
+   {
+    "id": "n-my08jkbn-31",
+    "type": "barre1",
+    "d": 2.993,
+    "y": -1.34,
+    "niveau": "p",
+    "face": "arriere"
+   },
+   {
+    "id": "n-my08jm7i-32",
+    "type": "barre1",
+    "d": 1.373,
+    "y": 1.34,
+    "niveau": "p",
+    "face": "arriere"
+   },
+   {
+    "id": "n-my08jm7i-33",
+    "type": "barre1",
+    "d": 1.373,
+    "y": -1.34,
+    "niveau": "p",
+    "face": "arriere"
+   },
+   {
+    "id": "n-my08jpxw-34",
+    "type": "barre1",
+    "d": 8.333,
+    "y": 1.34,
+    "niveau": "p",
+    "face": "arriere"
+   },
+   {
+    "id": "n-my08jpxw-35",
+    "type": "barre1",
+    "d": 8.333,
+    "y": -1.34,
+    "niveau": "p",
+    "face": "arriere"
+   },
+   {
+    "id": "n-my08jw14-36",
+    "type": "barre1",
+    "d": 9.963,
+    "y": 1.34,
+    "niveau": "p",
+    "face": "arriere"
+   },
+   {
+    "id": "n-my08jw14-37",
+    "type": "barre1",
+    "d": 9.963,
+    "y": -1.34,
+    "niveau": "p",
+    "face": "arriere"
+   }
+  ],
+  "dblm": [
+   {
+    "id": "dblm-1",
+    "type": "barre",
+    "d": 2.615,
+    "y": 0.58,
+    "niveau": "p",
+    "face": "gauche"
+   },
+   {
+    "id": "dblm-2",
+    "type": "barre",
+    "d": 2.615,
+    "y": -0.58,
+    "niveau": "p",
+    "face": "gauche"
+   },
+   {
+    "id": "dblm-3",
+    "type": "barre",
+    "d": 11.715,
+    "y": 0.58,
+    "niveau": "p",
+    "face": "gauche"
+   },
+   {
+    "id": "dblm-4",
+    "type": "barre",
+    "d": 11.715,
+    "y": -0.58,
+    "niveau": "p",
+    "face": "gauche"
+   },
+   {
+    "id": "dblm-5",
+    "type": "siege_r",
+    "d": 0.63,
+    "y": 1.17,
+    "niveau": "p",
+    "face": "droite",
+    "pose": "vide"
+   },
+   {
+    "id": "dblm-6",
+    "type": "siege_r",
+    "d": 0.63,
+    "y": -1.17,
+    "niveau": "p",
+    "face": "gauche",
+    "pose": "vide"
+   },
+   {
+    "id": "dblm-7",
+    "type": "siege_r",
+    "d": 1.11,
+    "y": 1.17,
+    "niveau": "p",
+    "face": "droite",
+    "pose": "vide"
+   },
+   {
+    "id": "dblm-8",
+    "type": "siege_r",
+    "d": 1.11,
+    "y": -1.17,
+    "niveau": "p",
+    "face": "gauche",
+    "pose": "vide"
+   },
+   {
+    "id": "dblm-9",
+    "type": "siege_r",
+    "d": 13.22,
+    "y": 1.17,
+    "niveau": "p",
+    "face": "droite",
+    "pose": "vide"
+   },
+   {
+    "id": "dblm-10",
+    "type": "siege_r",
+    "d": 13.22,
+    "y": -1.17,
+    "niveau": "p",
+    "face": "gauche",
+    "pose": "vide"
+   },
+   {
+    "id": "dblm-11",
+    "type": "siege_r",
+    "d": 13.7,
+    "y": 1.17,
+    "niveau": "p",
+    "face": "droite",
+    "pose": "vide"
+   },
+   {
+    "id": "dblm-12",
+    "type": "siege_r",
+    "d": 13.7,
+    "y": -1.17,
+    "niveau": "p",
+    "face": "gauche",
+    "pose": "vide"
+   },
+   {
+    "id": "dblm-13",
+    "type": "barre",
+    "d": 0.87,
+    "y": 0,
+    "niveau": "p",
+    "face": "avant"
+   },
+   {
+    "id": "dblm-14",
+    "type": "barre",
+    "d": 13.46,
+    "y": 0,
+    "niveau": "p",
+    "face": "avant"
+   },
+   {
+    "id": "dblm-15",
+    "type": "siege_g",
+    "d": 4.505,
+    "y": 0.27,
+    "niveau": "b",
+    "face": "arriere",
+    "pose": "coffre"
+   },
+   {
+    "id": "dblm-16",
+    "type": "siege_n",
+    "d": 4.505,
+    "y": -0.22,
+    "niveau": "h",
+    "face": "arriere",
+    "pose": "coffre"
+   },
+   {
+    "id": "dblm-17",
+    "type": "siege_g",
+    "d": 9.825,
+    "y": -0.27,
+    "niveau": "b",
+    "face": "avant",
+    "pose": "coffre"
+   },
+   {
+    "id": "dblm-18",
+    "type": "siege_n",
+    "d": 9.825,
+    "y": 0.22,
+    "niveau": "h",
+    "face": "avant",
+    "pose": "coffre"
+   },
+   {
+    "id": "dblm-19",
+    "type": "siege_b",
+    "d": 5.885,
+    "y": -1.17,
+    "niveau": "b",
+    "face": "arriere",
+    "pose": "coffre"
+   },
+   {
+    "id": "dblm-20",
+    "type": "siege_b",
+    "d": 6.895,
+    "y": -1.17,
+    "niveau": "b",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "dblm-21",
+    "type": "siege_n",
+    "d": 7.435,
+    "y": -1.17,
+    "niveau": "b",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "dblm-22",
+    "type": "siege_b",
+    "d": 8.445,
+    "y": -1.17,
+    "niveau": "b",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "dblm-23",
+    "type": "siege_b",
+    "d": 8.985,
+    "y": -1.17,
+    "niveau": "b",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "dblm-24",
+    "type": "siege_n",
+    "d": 9.825,
+    "y": -1.17,
+    "niveau": "b",
+    "face": "avant",
+    "pose": "coffre"
+   },
+   {
+    "id": "dblm-25",
+    "type": "siege_r",
+    "d": 5.885,
+    "y": -0.68,
+    "niveau": "b",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "dblm-26",
+    "type": "siege_n",
+    "d": 6.895,
+    "y": -0.68,
+    "niveau": "b",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "dblm-27",
+    "type": "siege_g",
+    "d": 7.435,
+    "y": -0.68,
+    "niveau": "b",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "dblm-28",
+    "type": "siege_r",
+    "d": 8.445,
+    "y": -0.68,
+    "niveau": "b",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "dblm-29",
+    "type": "siege_r",
+    "d": 8.985,
+    "y": -0.68,
+    "niveau": "b",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "dblm-30",
+    "type": "siege_b",
+    "d": 9.825,
+    "y": -0.68,
+    "niveau": "b",
+    "face": "avant",
+    "pose": "coffre"
+   },
+   {
+    "id": "dblm-31",
+    "type": "siege_b",
+    "d": 4.505,
+    "y": 0.68,
+    "niveau": "b",
+    "face": "arriere",
+    "pose": "coffre"
+   },
+   {
+    "id": "dblm-32",
+    "type": "siege_r",
+    "d": 5.345,
+    "y": 0.68,
+    "niveau": "b",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "dblm-33",
+    "type": "siege_r",
+    "d": 5.885,
+    "y": 0.68,
+    "niveau": "b",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "dblm-34",
+    "type": "siege_g",
+    "d": 6.895,
+    "y": 0.68,
+    "niveau": "b",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "dblm-35",
+    "type": "siege_n",
+    "d": 7.435,
+    "y": 0.68,
+    "niveau": "b",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "dblm-36",
+    "type": "siege_r",
+    "d": 8.445,
+    "y": 0.68,
+    "niveau": "b",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "dblm-37",
+    "type": "siege_n",
+    "d": 4.505,
+    "y": 1.17,
+    "niveau": "b",
+    "face": "arriere",
+    "pose": "coffre"
+   },
+   {
+    "id": "dblm-38",
+    "type": "siege_b",
+    "d": 5.345,
+    "y": 1.17,
+    "niveau": "b",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "dblm-39",
+    "type": "siege_b",
+    "d": 5.885,
+    "y": 1.17,
+    "niveau": "b",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "dblm-40",
+    "type": "siege_n",
+    "d": 6.895,
+    "y": 1.17,
+    "niveau": "b",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "dblm-41",
+    "type": "siege_b",
+    "d": 7.435,
+    "y": 1.17,
+    "niveau": "b",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "dblm-42",
+    "type": "siege_b",
+    "d": 8.445,
+    "y": 1.17,
+    "niveau": "b",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "dblm-43",
+    "type": "siege_g",
+    "d": 8.985,
+    "y": 1.17,
+    "niveau": "b",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "dblm-44",
+    "type": "siege_b",
+    "d": 9.825,
+    "y": 1.17,
+    "niveau": "b",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "dblm-45",
+    "type": "siege_g",
+    "d": 4.505,
+    "y": -1.12,
+    "niveau": "h",
+    "face": "arriere",
+    "pose": "coffre"
+   },
+   {
+    "id": "dblm-46",
+    "type": "siege_b",
+    "d": 5.43,
+    "y": -1.12,
+    "niveau": "h",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "dblm-47",
+    "type": "siege_b",
+    "d": 5.97,
+    "y": -1.12,
+    "niveau": "h",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "dblm-48",
+    "type": "siege_g",
+    "d": 6.895,
+    "y": -1.12,
+    "niveau": "h",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "dblm-49",
+    "type": "siege_n",
+    "d": 7.435,
+    "y": -1.12,
+    "niveau": "h",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "dblm-50",
+    "type": "siege_b",
+    "d": 8.36,
+    "y": -1.12,
+    "niveau": "h",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "dblm-51",
+    "type": "siege_g",
+    "d": 8.9,
+    "y": -1.12,
+    "niveau": "h",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "dblm-52",
+    "type": "siege_b",
+    "d": 9.825,
+    "y": -1.12,
+    "niveau": "h",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "dblm-53",
+    "type": "siege_b",
+    "d": 4.505,
+    "y": -0.66,
+    "niveau": "h",
+    "face": "arriere",
+    "pose": "coffre"
+   },
+   {
+    "id": "dblm-54",
+    "type": "siege_n",
+    "d": 5.43,
+    "y": -0.66,
+    "niveau": "h",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "dblm-55",
+    "type": "siege_b",
+    "d": 5.97,
+    "y": -0.66,
+    "niveau": "h",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "dblm-56",
+    "type": "siege_n",
+    "d": 6.895,
+    "y": -0.66,
+    "niveau": "h",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "dblm-57",
+    "type": "siege_b",
+    "d": 7.435,
+    "y": -0.66,
+    "niveau": "h",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "dblm-58",
+    "type": "siege_g",
+    "d": 8.36,
+    "y": -0.66,
+    "niveau": "h",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "dblm-59",
+    "type": "siege_g",
+    "d": 5.97,
+    "y": 0.66,
+    "niveau": "h",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "dblm-60",
+    "type": "siege_b",
+    "d": 6.895,
+    "y": 0.66,
+    "niveau": "h",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "dblm-61",
+    "type": "siege_n",
+    "d": 7.435,
+    "y": 0.66,
+    "niveau": "h",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "dblm-62",
+    "type": "siege_b",
+    "d": 8.36,
+    "y": 0.66,
+    "niveau": "h",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "dblm-63",
+    "type": "siege_n",
+    "d": 8.9,
+    "y": 0.66,
+    "niveau": "h",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "dblm-64",
+    "type": "siege_b",
+    "d": 9.825,
+    "y": 0.66,
+    "niveau": "h",
+    "face": "avant",
+    "pose": "coffre"
+   },
+   {
+    "id": "dblm-65",
+    "type": "siege_b",
+    "d": 4.505,
+    "y": 1.12,
+    "niveau": "h",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "dblm-66",
+    "type": "siege_g",
+    "d": 5.43,
+    "y": 1.12,
+    "niveau": "h",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "dblm-67",
+    "type": "siege_b",
+    "d": 5.97,
+    "y": 1.12,
+    "niveau": "h",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "dblm-68",
+    "type": "siege_n",
+    "d": 6.895,
+    "y": 1.12,
+    "niveau": "h",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "dblm-69",
+    "type": "siege_g",
+    "d": 7.435,
+    "y": 1.12,
+    "niveau": "h",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "dblm-70",
+    "type": "siege_b",
+    "d": 8.36,
+    "y": 1.12,
+    "niveau": "h",
+    "face": "avant",
+    "pose": "vide"
+   },
+   {
+    "id": "dblm-71",
+    "type": "siege_b",
+    "d": 8.9,
+    "y": 1.12,
+    "niveau": "h",
+    "face": "arriere",
+    "pose": "vide"
+   },
+   {
+    "id": "dblm-72",
+    "type": "siege_g",
+    "d": 9.825,
+    "y": 1.12,
+    "niveau": "h",
+    "face": "avant",
+    "pose": "coffre"
+   },
+   {
+    "id": "dblm-73",
+    "type": "armoire",
+    "d": 4.505,
+    "y": -1.17,
+    "niveau": "b",
+    "face": "avant",
+    "long": 2.1,
+    "larg": 0.51
+   },
+   {
+    "id": "dblm-74",
+    "type": "barre1",
+    "d": 7.165,
+    "y": -0.434,
+    "niveau": "b",
+    "face": "avant"
+   },
+   {
+    "id": "dblm-75",
+    "type": "barre1",
+    "d": 8.715,
+    "y": -0.434,
+    "niveau": "b",
+    "face": "avant"
+   },
+   {
+    "id": "dblm-76",
+    "type": "barre1",
+    "d": 5.615,
+    "y": 0.434,
+    "niveau": "b",
+    "face": "avant"
+   },
+   {
+    "id": "dblm-77",
+    "type": "barre1",
+    "d": 7.165,
+    "y": 0.434,
+    "niveau": "b",
+    "face": "avant"
+   },
+   {
+    "id": "dblm-78",
+    "type": "barre1",
+    "d": 5.7,
+    "y": -0.414,
+    "niveau": "h",
+    "face": "avant"
+   },
+   {
+    "id": "dblm-79",
+    "type": "barre1",
+    "d": 7.165,
+    "y": -0.414,
+    "niveau": "h",
+    "face": "avant"
+   },
+   {
+    "id": "dblm-80",
+    "type": "barre1",
+    "d": 7.165,
+    "y": 0.414,
+    "niveau": "h",
+    "face": "avant"
+   },
+   {
+    "id": "dblm-81",
+    "type": "barre1",
+    "d": 8.63,
+    "y": 0.414,
+    "niveau": "h",
+    "face": "avant"
+   },
+   {
+    "id": "dblm-82",
+    "type": "barreU",
+    "d": 5.645,
+    "y": -0.68,
+    "niveau": "b",
+    "face": "arriere"
+   },
+   {
+    "id": "dblm-85",
+    "type": "barreU",
+    "d": 8.685,
+    "y": 0.68,
+    "niveau": "b",
+    "face": "avant"
+   },
+   {
+    "id": "dblm-87",
+    "type": "barreU",
+    "d": 8.6,
+    "y": -0.66,
+    "niveau": "h",
+    "face": "avant"
+   },
+   {
+    "id": "dblm-88",
+    "type": "barreU",
+    "d": 5.73,
+    "y": 0.66,
+    "niveau": "h",
+    "face": "arriere"
+   },
+   {
+    "id": "n-my08pcou-38",
+    "type": "barre1",
+    "d": 1.79,
+    "y": -1.395,
+    "niveau": "p",
+    "face": "avant"
+   },
+   {
+    "id": "n-my08pkm5-40",
+    "type": "barre1",
+    "d": 1.79,
+    "y": 1.395,
+    "niveau": "p",
+    "face": "avant"
+   },
+   {
+    "id": "n-my08plqj-41",
+    "type": "barre1",
+    "d": 3.44,
+    "y": -1.395,
+    "niveau": "p",
+    "face": "avant"
+   },
+   {
+    "id": "n-my08plqj-42",
+    "type": "barre1",
+    "d": 3.44,
+    "y": 1.395,
+    "niveau": "p",
+    "face": "avant"
+   },
+   {
+    "id": "n-my08povo-43",
+    "type": "barre1",
+    "d": 10.89,
+    "y": -1.395,
+    "niveau": "p",
+    "face": "avant"
+   },
+   {
+    "id": "n-my08povo-44",
+    "type": "barre1",
+    "d": 10.89,
+    "y": 1.395,
+    "niveau": "p",
+    "face": "avant"
+   },
+   {
+    "id": "n-my08ptt6-45",
+    "type": "barre1",
+    "d": 12.53,
+    "y": -1.395,
+    "niveau": "p",
+    "face": "avant"
+   },
+   {
+    "id": "n-my08ptt6-46",
+    "type": "barre1",
+    "d": 12.53,
+    "y": 1.395,
+    "niveau": "p",
+    "face": "avant"
+   }
+  ]
+ }
+}

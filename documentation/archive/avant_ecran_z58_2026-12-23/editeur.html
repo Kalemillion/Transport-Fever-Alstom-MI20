@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aménagement</title>
+<style>
+:root{--fond:#e9edf0;--pan:#f8fafb;--trait:#c3ccd3;--encre:#17242e;--doux:#566672;--sol:#fff;--sol2:#dfe5e9;--act:#1b5fae;--alerte:#b3261e;--b:#1e94ce;--n:#223a86;--g:#8fc72c;--r:#df302c;--x:#fff;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;height:100vh;display:grid;grid-template:auto auto 1fr/214px minmax(0,1fr) 268px;background:var(--fond);color:var(--encre);font:14px/1.4 Bahnschrift,"DIN Alternate","Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button,select,input,textarea{background:#fff;border:1px solid var(--trait);border-radius:4px;padding:5px 9px}
+button{cursor:pointer}button:hover:not(:disabled){border-color:var(--act)}button:disabled{opacity:.4;cursor:default}
+button.fort{background:var(--act);border-color:var(--act);color:#fff}
+:focus-visible{outline:2px solid var(--act);outline-offset:1px}
+header{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 14px;background:var(--pan);border-bottom:1px solid var(--trait)}
+h1{font-size:17px;margin:0 10px 0 0;font-weight:600}
+#nom{width:200px}#etat{color:var(--doux);margin-left:auto}#etat.err{color:var(--alerte)}
+#rame{grid-column:1/-1;background:var(--pan);border-bottom:1px solid var(--trait);padding:8px 14px 6px;display:flex;gap:3px;align-items:flex-end}
+#rame button{padding:3px 0 2px;border:0;border-bottom:3px solid transparent;border-radius:0;background:none;min-width:0;text-align:center;font-size:12px;color:var(--doux);white-space:nowrap;overflow:hidden}
+#rame button svg{display:block;width:100%;height:auto}
+#rame button.on{border-color:var(--act);color:var(--encre)}
+aside{background:var(--pan);overflow:auto;padding:12px}
+#pal{border-right:1px solid var(--trait)}#insp{border-left:1px solid var(--trait)}
+h2{font-size:13px;margin:0 0 6px;font-weight:600}aside section{margin-bottom:18px}
+.piece{display:flex;align-items:center;gap:8px;width:100%;margin-bottom:3px;padding:1px 6px;text-align:left;cursor:grab;touch-action:none;line-height:1.2}
+.piece svg{width:30px;height:30px;flex:none}
+main{overflow:auto;padding:14px;position:relative}
+#plan{display:block;touch-action:none;user-select:none}
+#plan text{font-family:inherit}
+.it{cursor:grab}.it:hover .c{stroke:var(--act);stroke-width:3}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{padding:2px 0;text-align:right;font-weight:400}td:first-child,th:first-child{text-align:left}th{color:var(--doux)}
+.ecart{color:var(--alerte)}
+.lig{display:flex;gap:6px;margin-bottom:6px;align-items:center}.lig label{flex:1;display:flex;gap:5px;align-items:center}.lig input[type=number]{width:100%;min-width:0}
+.lig button{flex:1}
+textarea{width:100%;resize:vertical;min-height:64px}
+#al{margin:0;padding:0;list-style:none}#al button{width:100%;text-align:left;border-color:#e0b4b0;color:var(--alerte);margin-bottom:4px}
+.aide{color:var(--doux);font-size:12.5px;margin:0}
+kbd{font:inherit;font-size:12px;border:1px solid var(--trait);border-radius:3px;padding:0 4px;background:#fff}
+</style></head><body>
+<header><h1><label>Aménagement <select id="train"><option value="mi20">MI20</option><option value="z58000">Z58000</option></select></label></h1>
+<label>Plan <input id="nom" maxlength="60" value="Disposition 1"></label><button class="fort" id="sauver">Enregistrer</button>
+<select id="ouvrir" aria-label="Ouvrir un plan"></select>
+<button id="ann" title="Ctrl+Z">Annuler</button><button id="ret" title="Ctrl+Y">Rétablir</button>
+<button id="raz">Remettre la voiture d'origine</button><button id="jum" hidden></button><button id="png">Image PNG</button>
+<span id="etat" role="status"></span></header>
+<nav id="rame" aria-label="Voitures de la rame"></nav>
+<aside id="pal"><section><h2>Glisser sur le plan</h2><div id="pieces"></div></section>
+<section><h2>Placement</h2><div class="lig"><label>Pas <select id="pas"><option value="0">libre</option><option value=".01">1 cm</option><option value=".05" selected>5 cm</option><option value=".1">10 cm</option></select></label></div>
+<div class="lig"><label><input type="checkbox" id="aim" checked> Aimanter aux voisins</label></div>
+<div class="lig"><button id="zm" aria-label="Dézoomer">−</button><button id="z0">Ajuster</button><button id="zp" aria-label="Zoomer">+</button></div></section>
+<p class="aide"><kbd>R</kbd> tourner<br><kbd>Suppr</kbd> retirer<br><kbd>Ctrl D</kbd> dupliquer<br><kbd>M</kbd> copier en face<br><kbd>P</kbd> <span id="aideP">siège posé ou non</span><br><kbd>Maj</kbd> clic : sélection multiple<br><kbd>Flèches</kbd> 1 cm, avec <kbd>Maj</kbd> 10 cm<br>Tirer dans le vide : cadre de sélection</p></aside>
+<main id="vue"><svg id="plan" xmlns="http://www.w3.org/2000/svg"></svg></main>
+<aside id="insp"><section><h2>Places</h2><table id="bilan"></table></section><section id="sel"></section>
+<section><h2>À vérifier</h2><ul id="al"></ul></section>
+<section><h2><label for="notes">Consignes pour Claude</label></h2><textarea id="notes" placeholder="Ce que le plan ne dit pas : intention, priorité, doute…"></textarea></section></aside>
+<script>
+const $=q=>document.getElementById(q),NS='http://www.w3.org/2000/svg',S=100;
+const TRAIN=new URLSearchParams(location.search).get('train')==='z58000'?'z58000':'mi20',Z58=TRAIN==='z58000',NOM=Z58?'Z58000':'MI20',API=Z58?'/api/z58000/plans':'/api/plans',CLE=TRAIN+'-brouillon';
+let T={siege_b:{n:'Siège bleu clair',c:'--b'},siege_n:{n:'Siège bleu nuit',c:'--n'},siege_g:{n:'Siège vert',c:'--g'},siege_r:{n:'Siège rouge, prioritaire',c:'--r'},siege_x:{n:'Siège, couleur à définir',c:'--x'},strapontin:{n:'Strapontin'},ufr:{n:'Place fauteuil (UFR)',L:1.04,l:.84},barre1:{n:'Barre à 1 poteau',L:.07,l:.07},barre:{n:'Barre à 2 poteaux',L:.21,l:.08},barre3:{n:'Barre à 3 poteaux',L:.21,l:.21},barreU:{n:'Barre en ∩',L:.06,l:.24},barreH:{n:'Barre horizontale',L:1,l:.05},cloison:{n:'Cloison',L:.07,l:.46},armoire:{n:'Armoire',L:.8,l:.5},repere:{n:'Repère avec texte',L:.24,l:.24}};
+const ANG={arriere:0,gauche:90,avant:180,droite:270},FACES=['arriere','gauche','avant','droite'],FN={arriere:"vers l'arrière",gauche:'vers la gauche',avant:"vers l'avant",droite:'vers la droite'};
+// tissus du Z58000 : teintes de Z58000/outils/voiture/peinture.py ; un siège a une couleur en bas (type) et une en haut (tete)
+const TISSUS={violet:'#70288e',rouge:'#b21428',cerise:'#c41054',orange:'#e2581c',bleu:'#3492ce',vert:'#84be18',gris:'#5c5e70',bordeaux:'#700a1c'};
+if(Z58){const{siege_x,strapontin,...R}=Object.fromEntries(Object.entries(T).filter(([k])=>!/^siege_[bngr]$/.test(k)));T={...Object.fromEntries(Object.entries(TISSUS).map(([k,h])=>['siege_'+k,{n:'Siège '+k,h}])),siege_x,strapontin,...R}}
+const REF=Z58?{haut:192,bas:188,relev:92}:{assis:342,pri:90,ufr:4},
+ BILAN=Z58?[['Sièges','assis'],['Strapontins','strap'],['Salle haute','haut'],['Salle basse','bas'],['dont relevables','relev'],['UFR','ufr'],['Couleur à définir','sansCouleur']]:[['Assises','assis'],['Prioritaires','pri'],['UFR','ufr'],['Strapontins','strap'],['Couleur à définir','sansCouleur']],
+ ORDRE=Z58?[['z1',0],['z2',0],['z3',0],['z3',1],['z2',1],['z1',1]]:[['lead',0],['dbl',0],['sht',0],['dblm',0],['sht',1],['dbl',1],['lead',1]];
+let V={},INIT,etat,car=Z58?'z1':'lead',sel=new Set,passe=[],futur=[],zoom=0,drag=null,guides=[],ouvert=null,sale=false,nid=1;
+const cp=o=>JSON.parse(JSON.stringify(o)),siege=t=>t.startsWith('siege_'),barre=t=>t.startsWith('barre'),r3=v=>Math.round(v*1000)/1000,cm=v=>v.toFixed(2).replace('.',',')+' m';
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function el(n,a={},p,txt){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;p&&p.append(e);return e}
+const teinte=i=>T[i.type].h||css(T[i.type].c),demi=(v,n)=>v.demiPortes?.[n]??v.demiPorte;
+const items=()=>etat.voitures[car],choisis=()=>items().filter(i=>sel.has(i.id));
+// emprise au sol, en mètres
+function boite(i){const t=T[i.type];let x0,x1,y=.23;
+ if(Z58&&siege(i.type)){x0=-.28;x1=i.plie?0:.285;y=.22}else if(Z58&&i.type==='strapontin'){x0=-.09;x1=i.plie===false?.375:.085;y=.21}
+ else if(siege(i.type)){x0=-.27;x1=.23}else if(i.type==='strapontin'){x0=-.12;x1=.12;y=.22}else{x1=(i.long||t.L)/2;x0=-x1;y=(i.larg||t.l)/2}
+ const q=ANG[i.face];const[a,b,c,d]=q===0?[x0,x1,-y,y]:q===180?[-x1,-x0,-y,y]:q===90?[-y,y,x0,x1]:[-y,y,-x1,-x0];
+ return{a:i.d+a,b:i.d+b,c:i.y+c,e:i.y+d}}
+const mur=n=>Z58?(n==='b'?1.335:1.39):n==='p'?1.47:n==='b'?1.42:1.46;
+// escaliers des voitures à deux niveaux (cotes de geo.py)
+function escaliers(v){if(v.escaliers)return v.escaliers;if(!v.salle)return[];const o=[];[[v.salle[0],1,1],[v.salle[1],-1,-1]].forEach(([e,s,ys])=>{const z=(t0,t1,y0,y1,niv,nom)=>{const p=[e+s*t0,e+s*t1].sort((a,b)=>a-b),q=[ys*y0,ys*y1].sort((a,b)=>a-b);o.push({a:p[0],b:p[1],c:q[0],e:q[1],niv,nom,s})};
+ z(-.66,0,.05,.8,'p','monte');z(-.66,0,-.98,-.002,'p','descend');z(0,.84,.05,.8,'h','monte');z(0,.34,-.98,-.002,'b','descend')});return o}
+const croise=(p,q,m=.06)=>Math.min(p.b,q.b)-Math.max(p.a,q.a)>m&&Math.min(p.e,q.e)-Math.max(p.c,q.c)>m;
+function controle(k=car){const v=V[k],L=etat.voitures[k],o=[],B=L.map(boite),dur=t=>!barre(t)&&t!=='repere';
+ L.forEach((i,n)=>{const b=B[n],nom=T[i.type].n;if(i.type==='repere'||barre(i.type))return;const[lo,hi]=i.niveau==='p'?[v.d0,v.d1]:v.salle;
+  if(Math.max(-b.c,b.e)>mur(i.niveau)+.02||b.a<lo-.03||b.b>hi+.03)o.push({ids:[i.id],t:nom+' : dépasse des parois'});
+  if(dur(i.type)){if(i.niveau==='p')for(const[n,p]of v.portes.entries())if([[-1.47,-.87],[.87,1.47]].some(([c,e])=>croise(b,{a:p-demi(v,n),b:p+demi(v,n),c,e}))){o.push({ids:[i.id],t:nom+' : gêne une porte'});break}
+   if(i.type!=='armoire')for(const e of escaliers(v))if(e.niv===i.niveau&&croise(b,e)){o.push({ids:[i.id],t:nom+' : sur un escalier'});break}}
+  for(let m=n+1;m<L.length;m++){const j=L[m];if(j.niveau===i.niveau&&j.type!=='repere'&&!barre(j.type)&&croise(b,B[m],.06))o.push({ids:[i.id,j.id],t:nom+' et '+T[j.type].n.toLowerCase()+' : se chevauchent'})}});
+ return o}
+function passage(niv){const v=V[car];if((niv==='p')===!!v.salle)return null;const[A,Z]=niv==='p'?[v.d0+.1,v.d1-.1]:[v.salle[0]+.86,v.salle[1]-.86],w=mur(niv);
+ const B=items().filter(i=>i.niveau===niv&&!barre(i.type)&&!['repere','ufr','strapontin'].includes(i.type)).map(boite);let m=null;
+ if(v.escaliers&&niv!=='p')B.push(...v.escaliers.filter(e=>e.niv===niv));for(let d=A;d<=Z;d+=.04){let y=-w,g=0,g0=0;for(const b of B.filter(b=>b.a<d&&b.b>d).sort((p,q)=>p.c-q.c)){if(b.c-y>g){g=b.c-y;g0=y}y=Math.max(y,b.e)}if(w-y>g){g=w-y;g0=y}if(!m||g<m.g-1e-6)m={d,g,y0:g0}}return m}
+const ZERO={assis:0,pri:0,ufr:0,strap:0,sansCouleur:0,haut:0,bas:0,relev:0};
+function compte(k){const c={...ZERO};for(const i of etat.voitures[k]){if(siege(i.type)||i.type==='strapontin'){if(i.niveau==='h')c.haut++;if(i.niveau==='b'){c.bas++;if(i.plie||i.type==='strapontin')c.relev++}}if(siege(i.type))c.assis++;if(i.type==='siege_r')c.pri++;if(i.type==='siege_x')c.sansCouleur++;if(i.type==='ufr')c.ufr++;if(i.type==='strapontin')c.strap++}return c}
+function total(){const t={...ZERO};for(const k in V){const c=compte(k);for(const q in t)t[q]+=c[q]*V[k].numeros.length}return t}
+// dessin
+function piece(i,g){const t=T[i.type],G=el('g',{transform:`rotate(${ANG[i.face]})`},g);
+ if(Z58&&(siege(i.type)||i.type==='strapontin')){const s=siege(i.type),q=boite({...i,d:0,y:0,face:'arriere'}),x=i.type==='siege_x',a=s?teinte(i):TISSUS[i.coul]||'#fff',h=s?TISSUS[i.tete]||(x?'#fff':a):a,X=q.a*S,W=(q.b-q.a)*S,Y=q.e*S,D=s?14:7;
+  el('rect',{class:'c',x:X,y:-Y,width:W,height:2*Y,rx:6,fill:a,stroke:'#17242e','stroke-width':x?2:1.5,...(x?{'stroke-dasharray':'6 4'}:{})},G);el('rect',{x:X+1.5,y:-Y+1.5,width:D,height:2*Y-3,rx:4,fill:h,stroke:'#fff','stroke-width':1.5},G);
+  if(W>D+15)el('path',{d:`M${X+W-15} -8L${X+W-6} 0L${X+W-15} 8`,fill:'none',stroke:a==='#fff'?'#17242e':'#fff','stroke-width':3.5,'stroke-linecap':'round','stroke-linejoin':'round'},G)}
+ else if(siege(i.type)){const c=css(t.c),x=i.type==='siege_x';if(i.pose==='coffre')el('rect',{x:-31,y:-27,width:58,height:54,rx:3,fill:'#7c8992',stroke:'#17242e','stroke-width':1.5},G);el('rect',{class:'c',x:-27,y:-23,width:50,height:46,rx:7,fill:c,stroke:x?'#17242e':'#fff','stroke-width':x?2:1.5,...(x?{'stroke-dasharray':'6 4'}:{})},G);el('rect',{x:-26,y:-22,width:11,height:44,rx:5,fill:'#17242e','fill-opacity':x?.25:.45},G);el('path',{d:'M2 -8L12 0L2 8',fill:'none',stroke:x?'#17242e':'#fff','stroke-width':3.5,'stroke-linecap':'round','stroke-linejoin':'round'},G);if(!i.pose&&i.id)el('text',{x:-7,y:6,'font-size':17,'text-anchor':'middle',fill:x?'#17242e':'#fff',transform:`rotate(${-ANG[i.face]} -7 0)`},G,'?')}
+ else if(i.type==='strapontin'){el('rect',{class:'c',x:-12,y:-22,width:24,height:44,rx:4,fill:'#fff',stroke:'#223a86','stroke-width':2.5},G);el('path',{d:'M-4 -7L4 0L-4 7',fill:'none',stroke:'#223a86','stroke-width':3},G)}
+ else{const L=(i.long||t.L)*S,l=(i.larg||t.l)*S,R=(o)=>el('rect',{class:'c',x:-L/2,y:-l/2,width:L,height:l,...o},G);
+  if(i.type==='ufr'){R({rx:4,fill:'#2b62b5','fill-opacity':.16,stroke:'#2b62b5','stroke-width':2,'stroke-dasharray':'8 5'});const h=el('g',{transform:`rotate(${-ANG[i.face]}) translate(-12 -20) scale(1.7)`,fill:'none',stroke:'#2b62b5','stroke-width':2.4,'stroke-linecap':'round'},G);el('circle',{cx:7,cy:1,r:1.4,fill:'#2b62b5'},h);el('path',{d:'M7 5V13H13L16 20M7 8H12M4.5 11A6 6 0 1 0 12.5 19'},h)}
+  else if(i.type==='barreU'){el('rect',{x:-9,y:-15,width:18,height:30,fill:'#fff','fill-opacity':.01},G);el('path',{class:'c',d:'M5 -11H0Q-6 -11 -6 -5V5Q-6 11 0 11H5',fill:'none',stroke:'#17242e','stroke-width':7,'stroke-linecap':'round'},G);el('path',{d:'M5 -11H0Q-6 -11 -6 -5V5Q-6 11 0 11H5',fill:'none',stroke:'#fff','stroke-width':3,'stroke-linecap':'round'},G)}
+  else if(i.type==='barreH'){el('rect',{x:-L/2,y:-10,width:L,height:20,fill:'#fff','fill-opacity':.01},G);R({rx:2.5,fill:'#fff',stroke:'#17242e','stroke-width':2})}
+  else if(barre(i.type)){const P=i.type==='barre1'?[[0,0]]:i.type==='barre'?[[-8.5,0],[8.5,0]]:[[9,0],[-4.5,7.8],[-4.5,-7.8]];el('circle',{r:i.type==='barre1'?9:17,fill:'#fff','fill-opacity':.01},G);if(P.length>1)el('path',{d:P.map(p=>`M0 0L${p}`).join(''),stroke:'#17242e','stroke-width':3},G);for(const[x,y]of P)el('circle',{class:'c',cx:x,cy:y,r:P.length>1?4.5:5.5,fill:'#fff',stroke:'#17242e','stroke-width':2.5},G)}
+  else if(i.type==='repere'){el('circle',{class:'c',r:12,fill:'#f2b705',stroke:'#17242e','stroke-width':2},G)}
+  else R({fill:i.type==='armoire'?'#aab5bd':'#566672',stroke:'#17242e','stroke-width':1.5})}
+ if(i.note&&g.parentNode)el('text',{x:16,y:-16,'font-size':17,fill:'#17242e',stroke:'#fff','stroke-width':4,'paint-order':'stroke'},g,i.type==='repere'?i.note:'✎')}
+function caisse(v,niv,g,mini){const[lo,hi]=niv==='h'?v.salle:[v.d0,v.d1],w=1.5*S;
+ if(v.cle==='lead'||v.cabine)el('path',{d:`M${v.d0*S} ${-w}H190Q60 ${-w+25} 45 0Q60 ${w-25} 190 ${w}H${v.d0*S}Z`,fill:'#cfd7dc',stroke:'#17242e','stroke-width':mini?6:2.5},g);
+ el('rect',{x:lo*S,y:-w,width:(hi-lo)*S,height:2*w,fill:niv==='p'&&v.salle?'#fff':'#fff',stroke:'#17242e','stroke-width':mini?6:3},g);
+ if(mini)return;
+ if(v.salle&&niv!=='h')el('rect',{x:v.salle[0]*S,y:-w+2,width:(v.salle[1]-v.salle[0])*S,height:2*w-4,fill:'#e4edf4'},g);
+ for(const f of v.fenetres)if(f.niveau===niv||(niv==='b'&&f.niveau==='p'))el('line',{x1:f.a*S,x2:f.b*S,y1:f.cote*w,y2:f.cote*w,stroke:'#6fc0e6','stroke-width':8},g);
+ if(niv!=='h')for(const[n,p]of v.portes.entries())for(const s of[-1,1]){const dp=demi(v,n);el('rect',{x:(p-dp)*S,y:s>0?87:-147,width:2*dp*S,height:60,fill:'#f2b705','fill-opacity':.13},g);el('line',{x1:(p-dp)*S,x2:(p+dp)*S,y1:s*w,y2:s*w,stroke:'#f2b705','stroke-width':10},g)}
+ for(const e of escaliers(v))if(e.niv===niv||(niv==='b'&&e.niv==='p')){const G=el('g',{},g);el('rect',{x:e.a*S,y:e.c*S,width:(e.b-e.a)*S,height:(e.e-e.c)*S,fill:'#d3dade',stroke:'#566672'},G);for(let x=e.a+.25;x<e.b-.05;x+=.25)el('line',{x1:x*S,x2:x*S,y1:e.c*S,y2:e.e*S,stroke:'#566672'},G);if(e.niv==='p')el('text',{x:(e.a+e.b)/2*S,y:(e.c+e.e)/2*S+5,'text-anchor':'middle','font-size':e.b-e.a<.5?11:15,fill:'#17242e',stroke:'#d3dade','stroke-width':4,'paint-order':'stroke'},G,e.nom)}
+ if(niv!=='h'){const G=[[v.d1,'soufflet',1]];if(v.cle!=='lead'&&!v.cabine)G.push([v.d0,'soufflet',-1]);for(const[x,,s]of G)el('rect',{x:s>0?x*S:x*S-33,y:-130,width:33,height:260,fill:'#8d99a2'},g)}}
+const bandes=()=>V[car].salle?[['b','Plateformes et salle basse',210],['h','Salle haute',590]]:[['p','',210]];
+const dansBande=(i,b)=>b==='b'?i.niveau!=='h':i.niveau===b;
+function dessine(){const v=V[car],P=$('plan'),H=v.salle?790:410,W=v.longueur*S+40;P.replaceChildren();P.setAttribute('viewBox',`-20 0 ${W} ${H}`);
+ const dispo=$('vue').clientWidth-28,px=(zoom||1)*dispo;P.setAttribute('width',px);P.setAttribute('height',px*H/W);
+ const fautes=new Set(controle().flatMap(a=>a.ids));
+ for(const[b,nom,y]of bandes()){const g=el('g',{transform:`translate(0 ${y})`},P);el('text',{x:b==='h'?v.salle[0]*S:v.d0*S,y:-168,'font-size':20,fill:'#566672'},g,nom||`Voitures ${v.numeros.join(' et ')}`);
+  if(b!=='h')el('text',{x:v.longueur*S,y:-168,'text-anchor':'end','font-size':18,fill:'#566672'},g,"← avant, côté droit en haut");
+  caisse(v,b,g);
+  for(const i of items().filter(i=>dansBande(i,b))){const G=el('g',{class:'it',transform:`translate(${i.d*S} ${i.y*S})`,'data-id':i.id},g);piece(i,G);el('title',{},G,`${T[i.type].n}, ${FN[i.face]}${i.note?' : '+i.note:''}`);
+   if(sel.has(i.id)||fautes.has(i.id)){const q=boite(i);el('rect',{x:q.a*S-3,y:q.c*S-3,width:(q.b-q.a)*S+6,height:(q.e-q.c)*S+6,rx:6,fill:'none',stroke:fautes.has(i.id)?css('--alerte'):css('--act'),'stroke-width':sel.has(i.id)?5:3,'stroke-dasharray':sel.has(i.id)?'none':'6 4','pointer-events':'none'},g)}}
+  const m=passage(b);if(m){const G=el('g',{'pointer-events':'none'},g);el('path',{d:`M${m.d*S} ${m.y0*S}V${(m.y0+m.g)*S}m-7 0h14M${m.d*S-7} ${m.y0*S}h14`,stroke:'#17242e','stroke-width':2,fill:'none'},G);el('text',{x:m.d*S+8,y:(m.y0+m.g/2)*S+6,'font-size':17,fill:'#17242e',stroke:'#fff','stroke-width':5,'paint-order':'stroke'},G,cm(m.g))}
+  for(const q of guides)if(q.b===b)el('line',q.x!=null?{x1:q.x*S,x2:q.x*S,y1:-160,y2:160,stroke:'#c2188b','stroke-width':1.5}:{x1:v.d0*S,x2:v.d1*S,y1:q.y*S,y2:q.y*S,stroke:'#c2188b','stroke-width':1.5},g)}
+ if(drag&&drag.mode==='cadre'){const{x0,y0,x1,y1}=drag;el('rect',{x:Math.min(x0,x1),y:Math.min(y0,y1),width:Math.abs(x1-x0),height:Math.abs(y1-y0),fill:'#1b5fae','fill-opacity':.1,stroke:'#1b5fae'},P)}}
+function rame(){const R=$('rame');R.replaceChildren();ORDRE.forEach(([k,inv],n)=>{const v=V[k],b=document.createElement('button');b.style.flex=v.longueur;b.className=k===car?'on':'';b.setAttribute('aria-pressed',k===car);b.title=`${v.nom} : ${v.numeros.length>1?`voitures ${v.numeros.join(' et ')}, modifiées ensemble`:`voiture ${v.numeros[0]}`}`;
+ const W=v.longueur*S,s=el('svg',{viewBox:`0 0 ${W} 660`,'aria-hidden':'true'},b);const L=v.salle?[['h',165],['b',495]]:[['p',495]];
+ for(const[niv,y]of L){const g=el('g',{transform:inv?`translate(${W} ${y}) rotate(180)`:`translate(0 ${y})`},s);caisse(v,niv,g,1);for(const i of etat.voitures[k])if(dansBande(i,niv)&&i.type!=='repere'){const q=boite(i);el('rect',{x:q.a*S,y:q.c*S,width:(q.b-q.a)*S,height:(q.e-q.c)*S,rx:6,stroke:i.type==='siege_x'?'#17242e':'none','stroke-width':5,fill:siege(i.type)?teinte(i):Z58&&i.type==='strapontin'?TISSUS[i.coul]||'#7c8992':i.type==='ufr'?'#9db9e2':'#7c8992'},g)}}
+ b.append(`${n+1}  ${v.nom}`);b.onclick=()=>{car=k;sel.clear();tout()};R.append(b)})}
+function panneau(){const t=total(),c=compte(car),B=$('bilan'),L=BILAN,J=V[car].jumelle;$('jum').hidden=!J;if(J)$('jum').textContent=`Copier ${V[car].nom} vers ${V[J].nom}`;
+ B.innerHTML='<tr><th></th><th>Voiture</th><th>Rame</th><th>Officiel</th></tr>';for(const[n,k]of L){const tr=B.insertRow();[n,c[k],t[k],REF[k]??'–'].forEach((x,i)=>{const d=tr.insertCell();d.textContent=x;if(i===2&&REF[k]!=null&&t[k]!==REF[k]){d.className='ecart';d.textContent=`${x} (${t[k]>REF[k]?'+':'−'}${Math.abs(t[k]-REF[k])})`}})}
+ const A=controle();$('al').replaceChildren(...(A.length?A.map(a=>{const l=document.createElement('li'),b=document.createElement('button');b.textContent=a.t;b.onclick=()=>{sel=new Set(a.ids);tout()};l.append(b);return l}):[Object.assign(document.createElement('li'),{className:'aide',textContent:'Rien à signaler sur cette voiture.'})]));
+ const X=$('sel'),s=choisis();X.replaceChildren();const h=document.createElement('h2');X.append(h);
+ if(!s.length){h.textContent='Sélection';X.insertAdjacentHTML('beforeend','<p class="aide">Clique un élément pour le régler.</p>');return}
+ h.textContent=s.length>1?`${s.length} éléments`:T[s[0].type].n;
+ const ligne=()=>{const d=document.createElement('div');d.className='lig';X.append(d);return d},bt=(p,n,f)=>{const b=document.createElement('button');b.textContent=n;b.onclick=f;p.append(b)};
+ const champ=(p,n,val,f,step=.01)=>{const l=document.createElement('label'),i=document.createElement('input');i.type='number';i.step=step;i.value=val;l.append(n,i);p.append(l);i.onchange=()=>{const x=parseFloat(i.value);if(isFinite(x))modif(()=>f(x))}};
+ if(s.length===1){const i=s[0];let l=ligne();champ(l,'Long.',i.d,x=>{i.d=r3(x);niveau(i)});champ(l,'Trav.',i.y,x=>i.y=r3(x));
+  if(i.type==='barreH'){l=ligne();champ(l,'Hauteur du sol',i.haut??'',x=>i.haut=Math.min(3,Math.max(0,x)))}
+  if(['armoire','cloison','barreH'].includes(i.type)){l=ligne();champ(l,'L',i.long||T[i.type].L,x=>i.long=Math.min(6,Math.max(.03,x)));champ(l,'l',i.larg||T[i.type].l,x=>i.larg=Math.min(2.9,Math.max(.03,x)))}}
+ const assise=t=>siege(t)||t==='strapontin',genre=[assise,barre].find(f=>s.every(i=>f(i.type)));
+ if(genre){const l=ligne(),q=document.createElement('select');q.setAttribute('aria-label',"Type d'élément");q.style.width='100%';const ts=new Set(s.map(i=>i.type));if(ts.size>1)q.add(new Option('Types mélangés',''));for(const k in T)if(genre(k))q.add(new Option(T[k].n,k));q.value=ts.size>1?'':s[0].type;q.onchange=()=>q.value&&modif(()=>s.forEach(i=>{i.type=q.value;if(Z58)habille(i)}));l.append(q)}
+ if(Z58&&genre===assise){const reg=(nom,val,choix,f)=>{const p=ligne(),l=document.createElement('label'),q=document.createElement('select');q.style.width='100%';const vs=new Set(s.map(val));if(vs.size>1)q.add(new Option('mélangé','*'));for(const[v,n]of choix)q.add(new Option(n,v));q.value=vs.size>1?'*':[...vs][0];q.onchange=()=>q.value!=='*'&&modif(()=>s.forEach(i=>f(i,q.value)));l.append(nom,q);p.append(l)},C=[['','à définir'],...Object.keys(TISSUS).map(k=>[k,k])];
+  if(s.every(i=>siege(i.type)))reg('Haut',i=>i.tete||'',C,(i,v)=>{if(v)i.tete=v;else delete i.tete});
+  if(s.every(i=>i.type==='strapontin'))reg('Tissu',i=>i.coul||'',C,(i,v)=>{if(v)i.coul=v;else delete i.coul});
+  reg('Assise',i=>i.plie?'1':'0',s.every(i=>siege(i.type))?[['0','fixe'],['1','relevable, relevée']]:[['0','baissée'],['1','relevée']],(i,v)=>i.plie=v==='1')}
+ if(!Z58&&s.every(i=>siege(i.type))){const l=ligne(),q=document.createElement('select');q.setAttribute('aria-label','Sous le siège');q.style.width='100%';const ps=new Set(s.map(i=>i.pose||''));if(ps.size>1)q.add(new Option('Dessous : mélangé','*'));for(const[v,n]of[['vide','Dessous : vide'],['coffre','Dessous : posé sur un coffre'],['','Dessous : à préciser']])q.add(new Option(n,v));q.value=ps.size>1?'*':[...ps][0];q.onchange=()=>q.value!=='*'&&modif(()=>s.forEach(i=>{if(q.value)i.pose=q.value;else delete i.pose}));l.append(q)}
+ let l=ligne();bt(l,'Tourner',tourner);bt(l,'Dupliquer',dupliquer);l=ligne();bt(l,'Copier en face',enFace);bt(l,'Retirer',retirer);
+ if(s.length===1){const n=document.createElement('input');n.placeholder='Note sur cet élément';n.maxLength=200;n.style.width='100%';n.value=s[0].note||'';n.setAttribute('aria-label','Note');n.onchange=()=>modif(()=>{if(n.value)s[0].note=n.value;else delete s[0].note});X.append(n)}}
+function tout(){dessine();rame();panneau();$('ann').disabled=!passe.length;$('ret').disabled=!futur.length}
+// historique
+function garde(avant){passe.push(avant);if(passe.length>200)passe.shift();futur=[];sale=true;brouillon();dire('Modifications non enregistrées')}
+function modif(f){const a=cp(etat.voitures);f();if(JSON.stringify(a)!==JSON.stringify(etat.voitures))garde(a);tout()}
+function voyage(de,vers){if(!de.length)return;vers.push(cp(etat.voitures));etat.voitures=de.pop();sel.clear();sale=true;brouillon();dire('Modifications non enregistrées');tout()}
+function brouillon(){try{localStorage.setItem(CLE,JSON.stringify({etat,ouvert,nom:$('nom').value}))}catch{}}
+function dire(t,e){$('etat').textContent=t;$('etat').className=e?'err':''}
+const habille=i=>{if(siege(i.type)){delete i.coul;if(i.type!=='siege_x'&&!i.tete)i.tete=i.type.slice(6);i.plie??=false}else if(i.type==='strapontin'){delete i.tete;i.coul??='gris';i.plie??=true}return i};      // attributs propres au Z58000
+const neuf=()=>`n-${Date.now().toString(36)}-${nid++}`;
+function niveau(i){const s=V[car].salle;if(!s){i.niveau='p';return}if(i.niveau!=='h')i.niveau=i.d>s[0]&&i.d<s[1]?'b':'p'}
+function tourner(){modif(()=>choisis().forEach(i=>i.face=FACES[(FACES.indexOf(i.face)+1)%4]))}
+function retirer(){modif(()=>{etat.voitures[car]=items().filter(i=>!sel.has(i.id));sel.clear()})}
+function copie(f){modif(()=>{const N=choisis().map(i=>{const j={...cp(i),id:neuf()};f(j);niveau(j);return j});items().push(...N);sel=new Set(N.map(i=>i.id))})}
+const dupliquer=()=>copie(i=>{i.d=r3(i.d+.5)}),enFace=()=>copie(i=>{i.y=-i.y;if(i.face==='gauche')i.face='droite';else if(i.face==='droite')i.face='gauche'});
+// glisser
+function pt(e){const p=new DOMPoint(e.clientX,e.clientY).matrixTransform($('plan').getScreenCTM().inverse());return{x:p.x,y:p.y}}
+function lieu(p){let m=null;for(const[b,,y]of bandes())if(!m||Math.abs(p.y-y)<Math.abs(p.y-m.y0))m={b,y0:y};return{b:m.b,d:p.x/S,y:(p.y-m.y0)/S}}
+function cale(i,b){guides=[];const pas=+$('pas').value;let x=i.d,y=i.y;if(pas){x=Math.round(x/pas)*pas;y=Math.round(y/pas)*pas}
+ if($('aim').checked){const q=boite(i);let bx=null,by=null;const w=mur(i.niveau),essai=(m,lib,cib,axe)=>{const e=cib-lib;return Math.abs(e)<.06&&(!m||Math.abs(e)<Math.abs(m.e)-1e-9)?{e,c:cib,axe}:m};
+  by=essai(essai(by,q.c,-w+.03,'y'),q.e,w-.03,'y');
+  for(const j of items()){if(sel.has(j.id)||j.niveau!==i.niveau||j.type==='repere')continue;const k=boite(j);if(k.a>q.b+1.8||k.b<q.a-1.8)continue;
+   for(const[a,c]of[[i.d,j.d],[q.a,k.b],[q.b,k.a],[q.a,k.a],[q.b,k.b]])bx=essai(bx,a,c);for(const[a,c]of[[i.y,j.y],[q.c,k.e],[q.e,k.c]])by=essai(by,a,c)}
+  if(bx){x=i.d+bx.e;guides.push({b,x:bx.c})}if(by){y=i.y+by.e;guides.push({b,y:by.c})}}
+ return{x:r3(x),y:r3(y)}}
+function debut(e,i,avant,neufs){const l=lieu(pt(e));drag={mode:'bouge',id:i.id,avant,neufs,dx:l.d-i.d,dy:l.y-i.y,b0:l.b,orig:new Map(choisis().map(j=>[j.id,{d:j.d,y:j.y,niveau:j.niveau}])),x:e.clientX,y:e.clientY,actif:!!neufs}}
+$('plan').addEventListener('pointerdown',e=>{if(e.button||drag)return;document.activeElement?.blur?.();e.preventDefault();const g=e.target.closest('.it');
+ if(g){const i=items().find(i=>i.id===g.dataset.id);if(e.shiftKey){sel.has(i.id)?sel.delete(i.id):sel.add(i.id);tout();return}if(!sel.has(i.id))sel=new Set([i.id]);debut(e,i,cp(etat.voitures));tout()}
+ else{const p=pt(e);drag={mode:'cadre',x0:p.x,y0:p.y,x1:p.x,y1:p.y,base:e.shiftKey?new Set(sel):new Set};sel=new Set(drag.base);tout()}});
+addEventListener('pointermove',e=>{if(!drag)return;
+ if(drag.mode==='neuf'){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<5)return;drag.vu=true;const r=$('vue').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)return;
+  const a=cp(etat.voitures),l=lieu(pt(e)),i={id:neuf(),type:drag.type,d:r3(l.d),y:r3(l.y),niveau:l.b==='h'?'h':'p',face:'arriere'};if(Z58)habille(i);niveau(i);items().push(i);sel=new Set([i.id]);debut(e,i,a,true)}
+ if(drag.mode==='cadre'){const p=pt(e);drag.x1=p.x;drag.y1=p.y;const[x0,x1]=[drag.x0,p.x].sort((a,b)=>a-b),[y0,y1]=[drag.y0,p.y].sort((a,b)=>a-b);sel=new Set(drag.base);for(const[b,,y]of bandes())for(const i of items())if(dansBande(i,b)&&i.d*S>x0&&i.d*S<x1&&i.y*S+y>y0&&i.y*S+y<y1)sel.add(i.id);dessine();return}
+ if(!drag.actif&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<4)return;drag.actif=true;
+ const l=lieu(pt(e)),i=items().find(i=>i.id===drag.id),o=drag.orig.get(i.id),v=V[car];i.d=l.d-drag.dx;i.y=l.y-drag.dy;
+ const change=l.b!==drag.b0,met=(j,oj)=>{j.niveau=change?(l.b==='h'?'h':'p'):oj.niveau;niveau(j)};met(i,o);const c=cale(i,l.b);
+ for(const[id,q]of drag.orig){const j=items().find(j=>j.id===id);j.d=r3(q.d+c.x-o.d);j.y=r3(q.y+c.y-o.y);if(j.niveau==='h'||change&&l.b==='h')j.d=Math.min(v.salle[1],Math.max(v.salle[0],j.d));met(j,q)}
+ dessine()});
+function fin(e){if(!drag)return;const g=drag;drag=null;guides=[];
+ if(g.mode==='neuf'){if(!g.vu&&e.type==='pointerup')ajoute(g.type);return}
+ if(g.mode==='bouge'&&g.actif){const r=$('vue').getBoundingClientRect(),dehors=e.type!=='pointerup'||g.neufs&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom);
+  if(dehors){etat.voitures=g.avant;sel.clear()}else if(JSON.stringify(g.avant)!==JSON.stringify(etat.voitures))garde(g.avant)}tout()}
+addEventListener('pointerup',fin);addEventListener('pointercancel',fin);
+function ajoute(type){modif(()=>{const i={id:neuf(),type,d:r3(V[car].longueur/2),y:0,niveau:'p',face:'arriere'};if(Z58)habille(i);niveau(i);items().push(i);sel=new Set([i.id])})}
+for(const k in T){const b=document.createElement('button');b.className='piece';const s=el('svg',{viewBox:k==='ufr'?'-56 -56 112 112':'-32 -32 64 64','aria-hidden':'true'},b);piece({type:k,face:'arriere',...(k==='strapontin'&&Z58?{coul:'gris',plie:true}:{}),...(k==='armoire'?{long:.5,larg:.4}:{})},s);b.append(T[k].n);b.onpointerdown=e=>{if(!e.button){e.preventDefault();drag={mode:'neuf',type:k,x:e.clientX,y:e.clientY}}};b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ajoute(k)}};$('pieces').append(b)}
+addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select')||drag)return;const k=e.key.toLowerCase(),c=e.ctrlKey||e.metaKey,ok=()=>e.preventDefault();
+ if(c&&k==='z'){ok();e.shiftKey?voyage(futur,passe):voyage(passe,futur)}else if(c&&k==='y'){ok();voyage(futur,passe)}else if(c&&k==='s'){ok();sauver()}else if(c&&k==='a'){ok();sel=new Set(items().map(i=>i.id));tout()}
+ else if(!sel.size)return;else if(c&&k==='d'){ok();dupliquer()}else if(c)return;else if(k==='r')tourner();else if(k==='m')enFace();else if(k==='p'&&Z58)modif(()=>{const s=choisis().filter(i=>siege(i.type)||i.type==='strapontin'),v=!s.every(i=>i.plie);s.forEach(i=>i.plie=v)});else if(k==='p')modif(()=>{const s=choisis().filter(i=>siege(i.type)),v=s.every(i=>i.pose==='coffre')?'vide':'coffre';s.forEach(i=>i.pose=v)});else if(k==='delete'||k==='backspace'){ok();retirer()}else if(k==='escape'){sel.clear();tout()}
+ else if(k.startsWith('arrow')){ok();const p=e.shiftKey?.1:.01,x=k==='arrowleft'?-p:k==='arrowright'?p:0,y=k==='arrowup'?-p:k==='arrowdown'?p:0;modif(()=>choisis().forEach(i=>{i.d=r3(i.d+x);i.y=r3(i.y+y);niveau(i)}))}});
+// fichiers
+function ecarts(){const o={};for(const k in V){const A=new Map(V[k].elements.map(i=>[i.id,i])),N=etat.voitures[k],ids=new Set(N.map(i=>i.id)),q={deplaces:[],modifies:[],ajoutes:[],retires:[...A.values()].filter(i=>!ids.has(i.id))};
+ for(const i of N){const a=A.get(i.id);if(!a)q.ajoutes.push(i.id);else{if(a.d!==i.d||a.y!==i.y||a.niveau!==i.niveau)q.deplaces.push({id:i.id,de:[a.d,a.y,a.niveau],a:[i.d,i.y,i.niveau]});if(a.type!==i.type||a.face!==i.face||a.note!==i.note||a.long!==i.long||a.larg!==i.larg||a.pose!==i.pose||a.haut!==i.haut||a.tete!==i.tete||a.coul!==i.coul||a.plie!==i.plie)q.modifies.push(i.id)}}o[k]=q}return o}
+// plans d'avant les trois types de barres : ajoute les barres simples du mod et l'orientation des boucles
+function ajour(e){const n=e.version||1;if(Z58||n>=4)return e;for(const o of e.voitures.lead)if(o.d>15.6)o.d=+(o.d-1.08).toFixed(3);for(const o of e.voitures.dbl)if(o.d>2.3)o.d=+(o.d+1.08).toFixed(3);if(n===3){e.version=4;return e}for(const k in V){const L=e.voitures[k];for(const o of V[k].elements){const i=L.find(i=>i.id===o.id);if(n<2&&o.type==='barre1'&&!i||o.type==='barreU'&&!i)L.push(cp(o));if(i&&siege(i.type)&&!i.pose)i.pose=o.pose;if(n<2&&o.type==='barre'&&i?.type==='barre'&&i.face==='avant')i.face=o.face}}e.version=4;return e}
+async function api(u,o){const r=await fetch(u,o),j=await r.json();if(!r.ok)throw Error(j.erreur);return j}
+async function liste(){const L=await api(API),s=$('ouvrir');s.replaceChildren(new Option('Ouvrir…',''),new Option("Disposition d'origine du mod",'*'),...L.map(n=>new Option(n,'='+n)));return L}
+async function sauver(){const n=$('nom').value.trim();if(!n){dire('Donne un nom au plan',1);return}
+ try{if(n!==ouvert&&(await api(API)).some(x=>x.toLowerCase()===n.toLowerCase())&&!confirm(`Remplacer le plan « ${n} » ?`))return;
+ const D={version:4,train:NOM,nom:n,date:new Date().toISOString(),repere:"d = mètres depuis l'avant de la voiture ; y = travers, négatif à droite ; niveau p = plateforme ou un niveau, b = salle basse, h = salle haute",consignes:etat.notes,bilan:total(),alertes:Object.fromEntries(Object.keys(V).map(k=>[k,controle(k).map(a=>a.t)])),ecarts:ecarts(),voitures:etat.voitures};
+ const r=await api(API+'/'+encodeURIComponent(n),{method:'POST',body:JSON.stringify(D)});ouvert=n;sale=false;brouillon();dire('Enregistré : '+r.fichier);liste()}catch(e){dire('Échec : '+(e.message||'serveur arrêté'),1)}}
+$('sauver').onclick=sauver;$('ann').onclick=()=>voyage(passe,futur);$('ret').onclick=()=>voyage(futur,passe);
+$('raz').onclick=()=>modif(()=>{etat.voitures[car]=cp(V[car].elements);sel.clear()});
+$('jum').onclick=()=>modif(()=>{const j=V[car].jumelle;etat.voitures[j]=cp(items()).map(i=>({...i,id:i.id.replace(car+'-',j+'-')}));dire(`${V[car].nom} copiée vers ${V[j].nom}`)});
+document.title='Aménagement '+NOM;$('train').value=TRAIN;$('train').onchange=e=>{const t=e.target.value;e.target.value=TRAIN;location.search=t==='mi20'?'':'?train='+t};if(Z58)$('aideP').textContent='assise relevée ou non';
+$('ouvrir').onchange=async e=>{const v=e.target.value;e.target.value='';if(!v||sale&&!confirm('Abandonner les modifications non enregistrées ?'))return;
+ try{if(v==='*'){etat=origine();ouvert=null;$('nom').value='Nouvelle disposition'}else{const D=await api(API+'/'+encodeURIComponent(v.slice(1)));etat=ajour({version:D.version,voitures:D.voitures,notes:D.consignes||''});ouvert=v.slice(1);$('nom').value=ouvert}
+ passe=[];futur=[];sel.clear();sale=false;$('notes').value=etat.notes;brouillon();dire(ouvert?'Plan ouvert':"Disposition d'origine");tout()}catch(x){dire(x.message,1)}};
+$('notes').oninput=e=>{etat.notes=e.target.value;sale=true;brouillon();dire('Modifications non enregistrées')};
+$('nom').onchange=brouillon;
+$('png').onclick=()=>{const s=new Set(sel);sel.clear();dessine();const c=$('plan').cloneNode(true),b=$('plan').viewBox.baseVal;sel=s;dessine();c.setAttribute('width',b.width*1.5);c.setAttribute('height',b.height*1.5);c.setAttribute('font-family','Bahnschrift,Segoe UI,sans-serif');const m=new Image;m.onload=()=>{const k=document.createElement('canvas');k.width=m.width;k.height=m.height;const x=k.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,k.width,k.height);x.drawImage(m,0,0);const a=document.createElement('a');a.download=`${NOM} ${V[car].nom}.png`;a.href=k.toDataURL();a.click()};m.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(c))};
+const z=f=>{zoom=Math.min(5,Math.max(1,(zoom||1)*f));dessine()};$('zp').onclick=()=>z(1.3);$('zm').onclick=()=>z(1/1.3);$('z0').onclick=()=>{zoom=0;dessine()};
+$('vue').addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();z(e.deltaY<0?1.12:1/1.12)}},{passive:false});
+addEventListener('resize',()=>etat&&dessine());addEventListener('beforeunload',e=>{if(sale)e.preventDefault()});
+const origine=()=>({version:4,voitures:Object.fromEntries(Object.entries(V).map(([k,v])=>[k,cp(v.elements)])),notes:''});
+(async()=>{try{INIT=await api(Z58?'/initial_z58000.json':'/initial.json');for(const v of INIT.voitures)V[v.cle]=v;etat=origine();let b=null;try{b=JSON.parse(localStorage.getItem(CLE))}catch{}
+ if(b?.etat?.voitures&&Object.keys(V).every(k=>Array.isArray(b.etat.voitures[k]))){etat=ajour(b.etat);ouvert=b.ouvert;$('nom').value=b.nom||'Disposition 1';dire('Dernier travail repris')}
+ $('notes').value=etat.notes||'';await liste();tout()}catch(e){dire('Lance « Editeur MI20.cmd » pour ouvrir l\'éditeur',1)}})();
+</script></body></html>

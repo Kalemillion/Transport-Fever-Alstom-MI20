@@ -115,14 +115,26 @@ class Mesh:
         return n
 
 # d = distance from the front end of the car, side +1 = left
+def suv_end(kind,L,dm,zm):
+    """double-deck cars, round a small end window: shift (in m, from the end of the car) to the same place on the strip of the short car, or None.
+    The double-deck strip carries the long window of cars 2 and 6 at both ends (each side reads it from its own end): the ends that have a small window read the short car's strip, painted alike"""
+    if kind!='dbl' or not 2.33<zm<3.22: return None
+    for e,back in ((L-dm,True),(dm,False)):
+        if (back or OPT['mid']) and .42<e<1.62: return (back,-.15 if e<1.35 else -1.25)      # window and its frame; then plain paint up to the door
+    return None
+def suv_at(kind,L,d,z,side,sh):
+    if sh is None: return suv(kind,L,d,z,side)
+    back,k=sh; return suv('sht',SHT,SHT-(L-d+k) if back else d+k,z,side)
+AVANT=((.33,.33),(LONGX-.58,.44),(LONGX+.58,1.60),(DOORS['dbl'][0]-.985,DOORS['dblm'][0]-.985),(DBL+EXT,DBL))      # cars 2 and 6: place on the car -> place on the strip; the longer front platform stretches plain paint on both sides of its window
 def suv(kind,L,d,z,side):
     z=max(z,.505)
     if kind=='lead': return strip_uv('leadL',d,z) if side>0 else strip_uv('leadR',L-d,z)
+    if kind=='dbl': L=DBL; d=d if OPT['mid'] else float(np.interp(d,[p[0] for p in AVANT],[p[1] for p in AVANT]))      # one strip for the three double-deck cars
     return strip_uv(kind,d if side>0 else L-d,z)
-L_={'lead':LEAD,'dbl':DBL,'sht':SHT}; GAP=.33
+GAP=.33
 def prof_at(kind,d):
     if kind!='dbl': return PROF_S
-    t=float(np.clip((3.2-abs(d-DBL/2))/.25,0,1))
+    t=float(np.clip((3.2-abs(d-OPT['m']))/.25,0,1))
     return [((1-t)*a[0]+t*b[0],(1-t)*a[1]+t*b[1]) for a,b in zip(PROF_S,PROF_D)]
 def rows(P,zs):
     """profile cut at heights zs -> list of (y,z,segment index)"""
@@ -142,8 +154,10 @@ def inside(ws,d,z): return any(a<d<b and c<z<e for a,b,c,e in ws)
 GREEN_UV=(.03,.03)      # green corner of mi20_blanc.dds: the small lights by the doors
 FL,CE=1.15,3.55                 # floor / ceiling of the single-level parts
 MID=2.95; LOW,DECK,TOP=.30,2.31,4.26; CLG=DECK-.06   # double-deck part: half length, lower floor, upper floor, ceiling, lower ceiling
+import json
+PLAN=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'amenagement.json'),encoding='utf-8'))['voitures']      # written by outils/editeur/reporter.py
 OFF=.27      # a seat's origin, from the plane behind its back
-def zone(kind,d): return (LOW,TOP) if kind=='dbl' and abs(d-DBL/2)<MID else (FL,CE)
+def zone(kind,d): return (LOW,TOP) if kind=='dbl' and abs(d-OPT['m'])<MID else (FL,CE)
 PW,PZ,PY_=.53,(3.53,3.74),1.30      # screen of the displays above the doors (photo): half width, bottom and top, face
 pw=lambda kind:PW
 PK=0.; PYz=lambda z:PY_      # screen face: vertical; against the sloping side it is set in at the bottom (7 cm) and stands out at the top (4 cm)
@@ -239,7 +253,8 @@ def body(kind,holes):
     L=L_[kind]; M=Mesh(); G=Mesh(); I=Mesh(); X=lambda d:L/2-d
     d0=JOINT if kind=='lead' else GAP; d1=L-GAP
     cuts={d0,d1}|{c+k*dwk(kind) for c in DOORS[kind] for k in (-1,1)}; zs=set()
-    if kind=='dbl': cuts|={DBL/2+k*v for k in (-1,1) for v in (2.95,3.2)}
+    if kind=='dbl':
+        cuts|={OPT['m']+k*v for k in (-1,1) for v in (2.95,3.2)}|(set() if OPT['mid'] else {v for v,_ in AVANT[1:4]})|{v for e in (.42,1.35,1.62) for v in ((L-e,e) if OPT['mid'] else (L-e,))}; zs|={2.33,3.22}      # boxes of suv_end
     if holes:
         if kind=='lead': cuts.add(CAB)
         for side in (1,-1):
@@ -268,9 +283,9 @@ def body(kind,holes):
                 if r>=(8 if kind=='dbl' else 7): M.sw(q,'roof',out)
                 elif r==6 or (kind=='dbl' and r==7): M.sw(q,'blue',out)      # light-blue band along both edges of the roof (photos from above)
                 else:
-                    pan=gl and kind=='dbl' and zm>3 and abs(mid-L/2)<2.9      # the four coloured panels: own mesh, painted (trial) or glass (commercial)
+                    pan=gl and kind=='dbl' and zm>3 and abs(mid-OPT['m'])<2.9      # the four coloured panels: own mesh, painted (trial) or glass (commercial)
                     if pan and HI: PANF.setdefault(kind,Mesh())
-                    (PANF[kind] if pan and HI else M if pan else G if gl else M).quad(q,[suv(kind,L,d,z,side) for d,z in ((a,za),(b,zb),(b,zB),(a,zA))],out)
+                    (PANF[kind] if pan and HI else M if pan else G if gl else M).quad(q,[suv_at(kind,L,d,z,side,suv_end(kind,L,mid,zm)) for d,z in ((a,za),(b,zb),(b,zB),(a,zA))],out)
                 if holes and not gl and z0-.02<zm<z1+.02 and (kind!='lead' or mid>JOINT):
                     I.sw([(x,y-side*.03,z) for x,y,z in q],'interior',(0,-side,0))
         M.sw([(X(a),-PA[0][0],PA[0][1]),(X(b),-PB[0][0],PB[0][1]),(X(b),PB[0][0],PB[0][1]),(X(a),PA[0][0],PA[0][1])],'dark',(0,0,-1))
@@ -314,7 +329,7 @@ def body(kind,holes):
         for side in (1,-1):
             for w in wins(kind,side):
                 if HI and (kind!='lead' or w[0]>CAB): frame(M,lambda z:wz(z,prof_at(kind,(w[0]+w[1])/2)),X,side,w)
-                P=prof_at(kind,(w[0]+w[1])/2); lining(I,G,lambda z:wz(z,P)-.036,X,side,w,.12 if w[1]-w[0]>.5 else .05)
+                P=prof_at(kind,(w[0]+w[1])/2); lining(I,G,lambda z:wz(z,P)-.036,X,side,w,.12 if w[1]-w[0]>.4 else .05)
     for d,s in ([(d1,-1)] if kind=='lead' else [(d0,1),(d1,-1)]):
         x0,x1=sorted((X(d),s*L/2)); nf=10 if HI and holes else 4; w=(x1-x0)/nf
         if not holes:
@@ -324,10 +339,16 @@ def body(kind,holes):
             continue
         wall(M,X(d),s,PROF_S,.82,4.05,'dark',[(-GW,GW,FL,GH)])
         collar(M,I,X(d),s); sill(I,X(d),s)     # the bellows are separate vehicles: soufflet()
+    if holes and kind=='lead':      # upright handrails on both sides of the driver's doors, outside (side photo)
+        for s in (1,-1):
+            for d in (1.858,2.711):
+                P=[(X(d),s*1.495,1.34),(X(d),s*1.555,1.34),(X(d),s*1.555,2.78),(X(d),s*1.495,2.78)]
+                M.tube(fillet(P,.04,3),.016,'metal',8) if HI else M.bar(P[1],P[2],.016,'metal')
     if not holes: return M
     if holes and kind=='dbl':             # the four coloured panels of the upper deck are stickers: opaque seen from inside too (own mesh: trial livery only)
         PANELS[kind]=Pm=Mesh()
         for x in (-2.2,-.73,.73,2.2):
+            x+=L/2-OPT['m']
             for s in (1,-1):
                 zz=(2.95,3.41,3.90); yy=[s*(wz(z,PROF_D)-.036) for z in zz]
                 for k in range(2): Pm.sw([(x-.66,yy[k],zz[k]),(x+.66,yy[k],zz[k]),(x+.66,yy[k+1],zz[k+1]),(x-.66,yy[k+1],zz[k+1])],'interior',(0,-s,0))
@@ -526,16 +547,16 @@ def interior(kind,I,E,SC,X,d0,d1):
         for e,q,n in ((y-hw,B,-1),(y+hw,A,1)): I.poly([R(xx,e,z1),R(xx+o*.20,q[0]-.004,q[1]-.004),R(xx,q[0],q[1]+.02)],[u[:2],(u[2],u[1]),u[2:]],(0,s*n,0))
         x2=xx+o*.006; yl,yr=s*y-o*.13,s*y+o*.13
         SC.sw([(x2,yl,2.1),(x2,yr,2.1),(x2,yr,2.68),(x2,yl,2.68)],'p_sv1',(o,0,0)); N['savoir']+=1
-    def pillar(d,o):                   # the same on a white partition, between the doors and the saloon
+    def pillar(d,o,h=.035,scr=True):                   # the same on a white partition, between the doors and the saloon
         for s in (1,-1):
-            x0,x1=X(d)-.035,X(d)+.035; I.box(x0,x1,*sorted((s*1.0,s*1.46)),FL,3.2,'white')       # up to 3.2, then its top follows the side of the car: it stays inside
+            x0,x1=X(d)-h,X(d)+h; I.box(x0,x1,*sorted((s*1.0,s*1.46)),FL,3.2,'white')       # up to 3.2, then its top follows the side of the car: it stays inside
             Q=[(1.0,3.2),(wz(3.2)-.035,3.2),(wz(3.42)-.035,3.42),(1.0,3.42)]
             for (ya,za),(yb,zb) in zip(Q,Q[1:]+Q[:1]):
                 if za==3.2 and zb==3.2: continue
                 nv=(0,s*(zb-za),-(yb-ya)); nv=nv if np.dot(nv,(0,s*((ya+yb)/2-1.2),(za+zb)/2-3.31))>0 else tuple(-v for v in nv)
                 I.sw([(x0,s*ya,za),(x1,s*ya,za),(x1,s*yb,zb),(x0,s*yb,zb)],'white',nv)
             for x_,o_ in ((x0,-1),(x1,1)): I.poly([(x_,s*y_,z_) for y_,z_ in Q],[sw_uv('white')[:2]]*4,(o_,0,0))
-            ecran(X(d)+o*.040,s*1.18,o,1 if s<0 else 2)
+            if scr: ecran(X(d)+o*(h+.005),s*1.18,o,1 if s<0 else 2)
     def voyager(d,o):                  # portrait screens, two per end wall
         xx=X(d)+o*.014
         for i,y in enumerate((-(1.21 if d>2.8 or o<0 and d<2 else 1.08),(1.21 if d>2.8 or o<0 and d<2 else 1.08))):
@@ -581,39 +602,91 @@ def interior(kind,I,E,SC,X,d0,d1):
             for y,o in ((y0,-s),(y1,s)): I.quad([(x+d0_,y,z+b0),(x+d1_,y,z+b1),(x+d1_,y,z+t1),(x+d0_,y,z+t0)],uv,(0,o,0))
             I.quad([(x+d0_,y0,z+t0),(x+d1_,y0,z+t1),(x+d1_,y1,z+t1),(x+d0_,y1,z+t0)],uv,(t0-t1,0,d1_-d0_)); I.quad([(x+d0_,y0,z+b0),(x+d1_,y0,z+b1),(x+d1_,y1,z+b1),(x+d0_,y1,z+b0)],uv,(0,0,-1))
         for d,t_,b,o in ((*F[0],-1),(*F[-1],1)): I.quad([(x+d,y0,z+b),(x+d,y1,z+b),(x+d,y1,z+t_),(x+d,y0,z+t_)],uv,(o,0,0))
-    def grid(a,b,z,yw,ya,tbl,wall,top=None,dark=True,up=(),bd=None):
-        """2+2 seats in face-to-face bays, after the user's plan (front of the car on the left, right side on top).
-        tbl = right window, right aisle, left aisle, left window; one letter per seat from front to rear: b n g r, '.' = none"""
-        n=len(tbl[0])//2; bd=bd or [a+i*(b-a)/n for i in range(n+1)]      # bay limits: the seats back to back stand on the piers between the windows
+    def handrail(p,q,r=.017,name='white',ret=(0,0,0),n=8):      # straight bar with both ends turned back to what holds it (ret: vector to the wall)
+        P=[tuple(np.add(p,ret)),p,q,tuple(np.add(q,ret))]
+        if HI: I.tube(fillet(P,.05,4),r,name,n)
+        else: I.bar(p,q,r,name)
+    def place():
+        """seats, bars, partitions and wheelchair spaces of the car, from amenagement.json (the user's plan, made with outils/editeur)"""
+        P=PLAN['dblm' if OPT['mid'] else kind]; A=[e for e in P if e['type'].startswith('siege_')]; FX={'avant':(1,0),'arriere':(-1,0),'gauche':(0,1),'droite':(0,-1)}
+        ZL={'p':FL,'b':LOW,'h':DECK}; WL={'p':1.45,'b':1.34,'h':1.44}; TP={'p':CE,'b':CLG,'h':TOP}; m=OPT['m'] if kind=='dbl' else L_[kind]/2
+        for e in A:      # never a seat in front of a door, nor past the end of the car
+            if e['niveau']=='p':
+                hw=.23 if FX[e['face']][1] else .27
+                for c in DOORS[kind]: assert abs(e['d']-c)>hw+dwk(kind)-1e-6,('siège devant une porte',kind,e['id'],e['d'],c)
+                assert GAP+.05<e['d']-hw and e['d']+hw<L_[kind]-GAP-.05,('siège hors de la caisse',kind,e['id'],e['d'])
+        trio=lambda e:e['niveau']!='p' and abs(abs(e['d']-m)-(MID-.29))<.02 and e['pose']=='coffre'      # rows of three: their chest is built with the stairs
+        for e in A:
+            d,y,n=e['d'],e['y'],e['niveau']; z=ZL[n]; fx,fy=FX[e['face']]; s=np.sign(y)
+            seat(d,y,z,fx,fy,'seat_'+e['type'][-1])
+            if fx and abs(y)>1.0:      # shelf from the window seat to the wall
+                nb=any(o['niveau']==n and o['face']==e['face'] and abs(o['d']-d)<.05 and .3<abs(y-o['y'])<.6 for o in A)
+                I.box(X(d)-.10,X(d)+.10,*sorted((s*(abs(y)-(.5 if nb else .2)),s*WL[n])),z+.375,z+.43,'shell')
+            if e.get('pose')=='coffre' and not trio(e):      # chest under the seat, up to the wall by the windows
+                if fx: x0,x1=sorted((X(d)-fx*.25,X(d)+fx*.15)); y0,y1=(y-.245,y+.245) if abs(y)<1.0 else sorted((s*(abs(y)-.245),s*WL[n]))
+                else: x0,x1=X(d)-.24,X(d)+.24; y0,y1=sorted((s*(abs(y)-.13),s*1.455))
+                I.box(x0,x1,y0,y1,z,z+.365,'shell','grey')
+        # seats back to back on the aisle: moulded side
+        for e in A:
+            if e['face']!='avant' or abs(e['y'])>.9 or abs(e['y'])<.5: continue
+            for o in A:
+                if o['face']=='arriere' and o['niveau']==e['niveau'] and o['y']==e['y'] and abs(o['d']-e['d']-2*OFF)<.05:
+                    s=np.sign(e['y']); ya=abs(e['y']); flank(X((e['d']+o['d'])/2),s*(ya-.246),s*(ya-.196),ZL[e['niveau']],s)
+        # side seats by the gangways: one dark rounded patch of floor under each row, one armrest for two seats
         for s in (1,-1):
-            if dark: rect(a,b,*sorted((s*.92,s*wall)),z+.003,1,'ifloor_d')
-        for j,(y,row) in enumerate(zip((-yw,-ya,ya,yw),tbl)):
-            for k,c in enumerate(row):
-                if c=='.': continue
-                d,fx=(bd[k//2]+OFF,-1) if k%2==0 else (bd[k//2+1]-OFF,1); h=.1 if (j,k) in up else 0
-                if abs(y)==yw and not h: I.box(X(d)-.10,X(d)+.10,*sorted((np.sign(y)*(yw-(.5 if tbl[1 if j==0 else 2][k]!='.' else .2)),np.sign(y)*wall)),z+.375,z+.43,'shell')
-                # aisle seats: a bar up to the ceiling between two seats back to back, a handle on those that stand alone, never both
-                o=k-1 if k%2==0 else k+1; pair=0<=o<len(row) and row[o]!='.' and (j,o) not in up
-                seat(d,y,z+h,fx,0,'seat_'+c,abs(y)==ya and not pair and not h)
-                if top and abs(y)==ya and pair and k%2:
-                    x_=X(bd[(k+1)//2]); s_=np.sign(y); y_=s_*(ya-.246); flank(x_,y_,s_*(ya-.196),z,s_)
-                    I.bar((x_,y_,z+.80),(x_,y_,top),.018,'white')
-                    if HI: I.lathe([(0,top-.014),(.07,top-.014),(.075,top)],(x_,y_),'white')
-    def along(ds,z=FL,col='seat_r'):  # longitudinal seats by the gangways, one armrest for two
-        for d in ds:
-            for s in (1,-1):
-                seat(d,s*1.17,z,0,-s,col)
-                if col!='seat_r': I.sw([(X(d-.24),s*1.46,z+.003),(X(d+.24),s*1.46,z+.003),(X(d+.24),s*.75,z+.003),(X(d-.24),s*.75,z+.003)],'ifloor_d',(0,0,1))
-        if col=='seat_r':
-            for d,e in zip(ds[::2],ds[1::2]): pole((d+e)/2,0,z,CE)      # between the two rows of priority seats, its loop along the car
-            for d,e in zip(ds[::2],ds[1::2]):
-                g0,g1=(d-.24,e+.27) if d<L_[kind]/2 else (e+.24,d-.27)      # dark, rounded patch of floor under the two seats
-                for s in (1,-1):
-                    f=[(g0,1.46),(g0,.80)]+[(g0+(g1-g0)*t,y) for t,y in ((.16,.70),(.34,.645),(.52,.64),(.68,.69),(.81,.79),(.91,.95),(.97,1.15),(1,1.46))]
-                    uu=sw_uv('ifloor_d'); I.poly([(X(a_),s*y_,z+.003) for a_,y_ in f],[(uu[0]+(uu[2]-uu[0])*(a_-min(g0,g1))/abs(g1-g0),uu[1]+(uu[3]-uu[1])*(y_-.6)/.9) for a_,y_ in f],(0,0,1))
-                    w=lambda f,u:(X((d+e)/2),s*(1.17-f),z+u); P=[w(-.20,.76),w(-.03,.71),w(-.01,.53),w(-.17,.47)]
-                    if HI: I.tube(fillet(P,.06,3),.014,'black',8); I.tube([w(-.195,.78),w(-.175,.45)],.018,'black',8)
-                    else: [I.bar(a_,b_,.014,'black') for a_,b_ in zip(P,P[1:])]
+            row=sorted((e for e in A if e['face'] in ('gauche','droite') and e['y']*s>0),key=lambda e:e['d'])
+            for end in (0,1):
+                R=[e['d'] for e in row if (e['d']>m)==bool(end)]
+                if not R: continue
+                if not end: g0,g1=R[0]-.24,R[-1]+.27
+                else: R=R[::-1]; g0,g1=R[0]+.24,R[-1]-.27
+                f=[(g0,1.46),(g0,.80)]+[(g0+(g1-g0)*t,y) for t,y in ((.16,.70),(.34,.645),(.52,.64),(.68,.69),(.81,.79),(.91,.95),(.97,1.15),(1,1.46))]
+                uu=sw_uv('ifloor_d'); I.poly([(X(a_),s*y_,FL+.003) for a_,y_ in f],[(uu[0]+(uu[2]-uu[0])*(a_-min(g0,g1))/abs(g1-g0),uu[1]+(uu[3]-uu[1])*(y_-.6)/.9) for a_,y_ in f],(0,0,1))
+                for d,e in zip(R[::2],R[1::2]):
+                    w=lambda f,u:(X((d+e)/2),s*(1.17-f),FL+u); Q=[w(-.20,.76),w(-.03,.71),w(-.01,.53),w(-.17,.47)]
+                    if HI: I.tube(fillet(Q,.06,3),.014,'black',8); I.tube([w(-.195,.78),w(-.175,.45)],.018,'black',8)
+                    else: [I.bar(a_,b_,.014,'black') for a_,b_ in zip(Q,Q[1:])]
+        for e in P:
+            t,d,y,n=e['type'],e['d'],e['y'],e['niveau']; z,top,s=ZL[n],TP[n],(1 if y>0 else -1)
+            on=[o for o in A if o['niveau']==n and FX[o['face']][0] and abs(o['y']-y)<.26 and abs(d-(o['d']+.27*FX[o['face']][0]))<.05]      # on the back of a seat
+            if t=='barre': pole(d,y,z,top,across=e['face'] in ('gauche','droite'))
+            elif t=='barre3': pole3(d,y,z,top,0 if e['face']=='arriere' else np.pi)
+            elif t=='barre1':
+                if kind=='lead' and d<CAB: continue      # outside handrails of the driver's doors: body()
+                if on:      # from the back of the seats up to the ceiling
+                    I.bar((X(d),y,z+(.80 if len(on)>1 else 1.02)),(X(d),y,top),.018,'white')
+                    if HI: I.lathe([(0,top-.014),(.07,top-.014),(.075,top)],(X(d),y),'white')
+                elif abs(y)>1.1: grab(d,y)
+                else: mono(d,y,z,top)
+            elif t=='barreU':      # hoop on top of the back(s); between two backs it stands on the seats, not over the aisle
+                yc=s*(abs(y)+.11) if len(on)>1 and abs(y)<.5 else y; Q=[(X(d),yc-.11,z+1.03),(X(d),yc-.11,z+1.27),(X(d),yc+.11,z+1.27),(X(d),yc+.11,z+1.03)]
+                if HI: I.tube(fillet(Q,.085,5),.015,'white',8)
+                else: [I.bar(a_,b_,.016,'white') for a_,b_ in zip(Q,Q[1:])]
+            elif t=='barreH':      # along the window, a little above its lower edge, held by the wall on both sides of it
+                zh=z+e['haut'] if e.get('haut') else 2.0; h=e.get('long',1)/2; yh=s*(wz(zh)-.105); handrail((X(d-h),yh,zh),(X(d+h),yh,zh),ret=(0,s*.075,0))
+        D_=sorted({e['d'] for e in P if e['type']=='ufr'}); [ufr(d-.10) for d in D_]
+    def mono(d,y,z=FL,top=CE):         # single post: steel foot and lower part, white above (photos of the gangways)
+        x=X(d)
+        if HI: I.lathe([(.07,z),(.066,z+.02),(.03,z+.12),(.021,z+.2)],(x,y),'metal'); I.tube([(x,y,z+.15),(x,y,z+.55)],.018,'metal'); I.tube([(x,y,z+.55),(x,y,top)],.021,'white')
+        else: I.bar((x,y,z),(x,y,z+.07),.06,'metal'); I.bar((x,y,z+.07),(x,y,z+.55),.018,'metal'); I.bar((x,y,z+.55),(x,y,top),.021,'white')
+    def pole3(d,y,z=FL,top=CE,a0=0.):  # post opening into three branches
+        x=X(d); zt=min(z+2.12,top-.30); A3=[(np.cos(a0+k*2*np.pi/3),np.sin(a0+k*2*np.pi/3)) for k in range(3)]; q=lambda e,zz,c:(x+e*c[0],y+e*c[1],zz)
+        if HI: I.lathe([(.07,z),(.066,z+.02),(.03,z+.12),(.021,z+.2)],(x,y),'metal'); I.tube([(x,y,z+.15),(x,y,z+.50)],.02,'metal'); I.tube([(x,y,z+.50),(x,y,z+.68)],.023,'white')
+        else: I.bar((x,y,z),(x,y,z+.07),.06,'metal'); I.bar((x,y,z+.07),(x,y,z+.5),.02,'metal'); I.bar((x,y,z+.5),(x,y,z+.66),.022,'white')
+        for c in A3:
+            if HI: I.tube(fillet([q(0,z+.62,c),q(0,z+.70,c),q(.10,z+.98,c),q(.10,zt-.30,c),q(0,zt-.04,c),q(0,zt+.04,c)],.24,7),.017,'white',8)
+            else: I.bar(q(0,z+.66,c),q(.10,z+.90,c),.018,'white'); I.bar(q(.10,z+.90,c),q(.10,zt-.24,c),.018,'white'); I.bar(q(.10,zt-.24,c),q(0,zt,c),.018,'white')
+        I.bar((x,y,zt),(x,y,top),.022,'white')
+    def grab(d,y):                     # upright handle beside a door, in front of its black recess (photos of the platforms)
+        s=1 if y>0 else -1; c=min(DOORS[kind],key=lambda v:abs(v-d)); o=np.sign(c-d); ed=c-o*dwk(kind)      # o: towards the door; ed: jamb
+        inner=(kind=='sht' and abs(ed-L_[kind]/2)<3) or (kind=='dbl' and abs(ed-OPT['m'])<4) or (kind=='lead' and CAB+2<d<14)      # partition or cabinet: the recess looks at the door
+        z0,z1=FL+.52,FL+1.88; n=9 if HI else 4
+        def pill(w,f): a=np.radians(np.linspace(0,180,n)); return [f(w*np.cos(t),z1+.05+w*np.sin(t)) for t in a]+[f(-w*np.cos(t),z0-.05-w*np.sin(t)) for t in a]
+        if inner:
+            xf={'lead':X(5.625 if d<9 else 13.75),'dbl':X(ed-o*.010),'sht':X(ed-o*.0)}[kind]      # face of the partition or cabinet towards the door
+            q=pill(.05,lambda a_,z_:(xf+(-o)*.004,s*(min(abs(y),1.375)+a_),z_)); I.poly(q,puv(q,*sw_uv('black')[:2]),(-o,0,0)); xb=xf-o*.045; handrail((xb,s*min(abs(y),1.375),z0),(xb,s*min(abs(y),1.375),z1),ret=(o*.04,0,0))
+        else:
+            dd=ed-o*.07; w_=lambda z_:s*(min(wz(z_),1.5)-.036); q=pill(.05,lambda a_,z_:(X(dd)+a_,w_(z_),z_)); I.poly(q,puv(q,*sw_uv('black')[:2]),(0,-s,0)); yb=w_(FL+1.88)-s*.055; handrail((X(dd),yb,z0),(X(dd),yb,z1),ret=(0,s*.05,0))
     def pole(d,y,z=FL,top=CE,across=False):
         x=X(d); B=lambda a,b,r,n:I.bar(a,b,r,n); L_P=(lambda x_,y_,e,zz:(x_,y_+e,zz)) if across else (lambda x_,y_,e,zz:(x_+e,y_,zz))
         if HI:
@@ -642,7 +715,6 @@ def interior(kind,I,E,SC,X,d0,d1):
                     xs=X(c+e)
                     if HI: I.box(xs-.09,xs+.09,*sorted((s*1.405,s*1.465)),FL,FL+.28,'white')     # pillar foot with its small round light
                     E.poly([(xs+.021*np.cos(t),s*1.402,FL+.20+.021*np.sin(t)) for t in 2*np.pi*np.arange(8)/8],[(.75,.25)]*8,(0,-s,0))
-            pole(c,.58,across=True); pole(c,-.58,across=True)        # one in front of each door, its loop facing it
             for dx,y,fy in ((-.25,.35,1),(.3,-.3,-1)): ST.append((X(c+dx),y,FL,0,fy))
     def joints(a,b,cs):
         if not HI: return
@@ -662,7 +734,7 @@ def interior(kind,I,E,SC,X,d0,d1):
         for s in (1,-1):
             xl,xr=X(d)-s*.42,X(d)+s*.42
             I.sw([(xl,s*.55,FL+.004),(xr,s*.55,FL+.004),(xr,s*1.39,FL+.004),(xl,s*1.39,FL+.004)],'ufr',(0,0,1))
-            e=d-.40; xl,xr=X(e)-s*.1,X(e)+s*.1; y=s*1.455
+            e=d+.545; xl,xr=X(e)-s*.1,X(e)+s*.1; y=s*1.455      # on the pier after the window
             I.sw([(xl,y,2.2),(xr,y,2.2),(xr,y,2.4),(xl,y,2.4)],'ufr',(0,-s,0))
             I.box(X(d+.62),X(d+.56),*sorted((s*.78,s*1.36)),FL+.05,FL+1.25,'shell'); I.box(X(d+.56),X(d+.50),*sorted((s*.86,s*1.28)),FL+.55,FL+1.2,'seat_n'); N['ufr']+=1
     for c in DOORS[kind]:                 # displays above the doors: the game's own texts, the same on every car: line name (large), next stop (below)
@@ -677,8 +749,8 @@ def interior(kind,I,E,SC,X,d0,d1):
     gangway(d1-.03,1)
     if kind!='lead': gangway(d0+.03,-1)
     if kind=='lead':
-        single(CAB,d1,'a'); ufr(6.88); grid(8.6,13.6,FL,1.17,.68,('bgnbgn','rnbgbr','rbgnbr','gnbgnb'),1.45,CE); along((18.14,18.62)); along((17.0,),col='seat_b'); along((16.5,),col='seat_n'); along((6.0,8.28),col='seat_n'); along((7.8,),col='seat_b')      # six side seats each side of the wheelchair space: the places the 3-window short cars lost
-        cove(10,10,1.43,Z0C,.82,CE-.006,(10.3,),rib=.2,ang=45); voyager(CAB+.02,-1); pillar(13.70,-1)
+        single(CAB,d1,'a'); place(); [rect(8.6,13.6,*sorted((s*.92,s*1.45)),FL+.003,1,'ifloor_d') for s in (1,-1)]      # seats, bars and wheelchair spaces: the user's plan
+        cove(10,10,1.43,Z0C,.82,CE-.006,(10.3,),rib=.2,ang=45); voyager(CAB+.02,-1); pillar(13.70,-1,.05); pillar(5.71,1,.085,False)
         
         wl(CAB-.02,1,PROF_S,FL,CE,'grey'); wl(CAB+.02,-1,PROF_S,FL,CE)
         slab(.75,JOINT,1.3,CFL,1,'ifloor_d'); slab(JOINT,CAB,1.47,CFL,1,'ifloor_d'); slab(1.45,JOINT,1.2,3.45,-1,'ceil'); slab(JOINT,CAB,1.385,3.45,-1,'ceil'); led(1.7,CAB-.2,3.44,.5)      # floor and ceiling up to the walls: no gap to the outside
@@ -689,12 +761,12 @@ def interior(kind,I,E,SC,X,d0,d1):
         return OUT
     wl(d0+.03,-1,PROF_S,FL,CE,'interior',GH_)
     if kind=='sht':
-        single(d0,d1); m=SHT/2; grid(m-2.58,m+2.58,FL,1.17,.68,('bnbbng','rbrgrr','rrgrbr','gnbbnb'),1.45,CE); along((d0+.3,d0+.78,d1-.78,d1-.3))      # three bays: the backs on the two piers between the three windows
+        single(d0,d1); m=SHT/2; place(); [rect(m-2.58,m+2.58,*sorted((s*.92,s*1.45)),FL+.003,1,'ifloor_d') for s in (1,-1)]      # three bays: the backs on the two piers between the three windows
         for s in (1,-1):                 # end panels by the window seats
             for d in (m-2.60,m+2.57): I.box(X(d+.03),X(d),*sorted((s*.93,s*1.45)),FL,FL+1.35,'white')
         cove(m,m,1.43,Z0C,.82,CE-.006,(m,),rib=.2,ang=45); pillar(m-2.635,1); pillar(m+2.635,-1); return OUT
-    m=DBL/2; a,b=m-MID,m+MID; RU0=.16; n=6; T0=-.66; RU=T0+n*.25; ND,TD=4,.25    # stairs: from T0 (platform side) to RU, 25 cm treads; RU0: start of the lower saloon
-    single(d0,a,'b',(a+T0,a,-.98,-.002)); single(b,d1,'a',(b,b-T0,.002,.98)); along((d0+.3,d0+.78,d1-.78,d1-.3))
+    m=OPT['m']; a,b=m-MID,m+MID; RU0=.16; n=6; T0=-.66; RU=T0+n*.25; ND,TD=4,.25    # stairs: from T0 (platform side) to RU, 25 cm treads; RU0: start of the lower saloon
+    single(d0,a,'b',(a+T0,a,-.98,-.002)); single(b,d1,'a',(b,b-T0,.002,.98)); place()
     slab(a,b,1.35,LOW,1,'ifloor_m'); wt2=wz(TOP,PROF_D)-.03; slab(a,b,wt2,TOP,-1,'ceil')
     led(a+.1,b-.1,TOP-.004,.48); led(a+.40,b-.40,CLG-.004,.85)
     cove(a,b,1.17,3.9,.6,TOP-.006); MD_=[m-3.1,m-1.55,m,m+1.55,m+3.1]; cove(a,b,1.46,1.93,.95,CLG-.006,((m+.775 if OPT['mid'] else m-.775,-1),(m+.775,1)),ang=58,mods=MD_)     # four modules (one per lower window): the screens in modules 2 and 3 of their side; middle car: one module on, off the cabinet
@@ -820,15 +892,14 @@ def interior(kind,I,E,SC,X,d0,d1):
         SC.sw([tuple(o),tuple(o+ex*W),tuple(o+ex*W+ey*H),tuple(o+ey*H)],'p_bienv',tuple(np.cross(ex,ey))); bezel(o,ex,ey,W,H,.010)
     # seats after the user's plan
     for s,edge in ((-1,a),(1,b)):        # rows of three on a chest: lower saloon behind the upper stairs, upper saloon across from them
-        q=edge-s*(.02+OFF); seat(q,-s*.27,LOW,s,0,'seat_g'); I.box(*sorted((X(edge-s*.04),X(edge-s*.46))),*sorted((-s*.055,-s*1.36)),LOW,LOW+.32,'shell','grey')
-        q=edge-s*(.02+OFF); seat(q,s*.22,DECK,s,0,'seat_n'); Xe=lambda t:X(edge-s*t); zt3=DECK+.32
+        q=edge-s*(.02+OFF); I.box(*sorted((X(edge-s*.04),X(edge-s*.46))),*sorted((-s*.055,-s*1.36)),LOW,LOW+.32,'shell','grey')
+        q=edge-s*(.02+OFF); Xe=lambda t:X(edge-s*t); zt3=DECK+.32
         tB3=T0+ND*TD; ZS3=CE+(0-T0)/(tB3-T0)*(CLG-CE)+.06; t1=tB3*(ZS3-zt3)/(ZS3-DECK)      # over the lower stairs the chest stands on the raised floor
         I.box(*sorted((Xe(.04),Xe(.46))),*sorted((s*1.0,s*1.40)),DECK,zt3,'grey')      # behind the white face of the lower stairs well (y .98); I.box(*sorted((Xe(tB3),Xe(.46))),*sorted((s*.002,s*.98)),DECK,zt3,'grey')
         I.sw([(Xe(t1),s*.002,zt3),(Xe(tB3),s*.002,zt3),(Xe(tB3),s*.98,zt3),(Xe(t1),s*.98,zt3)],'grey',(0,0,1))
-    grid(a+RU0,b-RU0,LOW,1.17,.68,('..bbnbbn' if OPT['mid'] else 'bgbbnbbn','..rngrrb','brrgnr..','nbbnbbgb'),1.34,top=CLG,bd=[a+.02,m-1.55,m,m+1.55,b-.02])      # backs on the piers between the lower windows; the rows of three under the up stairs: same floor, same line as their neighbours      # point symmetry; the end seats by the windows go back to the end wall, no cabinet there
-    grid(a+.02,b-.02,DECK,1.12,.66,('gbbgnbgb','bnbnbg..','..gbnbnb','bgbngbbg'),1.44,dark=False,top=TOP)
+    [rect(a+RU0,b-RU0,*sorted((s*.92,s*1.34)),LOW+.003,1,'ifloor_d') for s in (1,-1)]
     zc=CLG
-    if OPT['mid']: I.box(X(a+1.585),X(a+T0+ND*TD),-1.37,-.86,LOW,zc,'white')         # technical cabinet beside the front lower passage: middle car only
+    if OPT['mid']: I.box(X(a+1.34),X(a+T0+ND*TD),-1.37,-.86,LOW,zc,'white')         # technical cabinet beside the front lower passage: middle car only
     for k in range(5 if OPT['mid'] else 0): I.sw([(X(a+.42),-.852,zc-.30+k*.045),(X(m-1.85),-.852,zc-.30+k*.045),(X(m-1.85),-.852,zc-.28+k*.045),(X(a+.42),-.852,zc-.28+k*.045)],'black',(0,1,0))
     p=(b-a-.04)/4
     cs=[a+.02+(i+.5)*p for i in range(4)]
@@ -1168,26 +1239,26 @@ def equip(kind,M):
             a,b=PIV[kind][0]+1.9,PIV[kind][-1]-1.9
             for y,z,r in () if kind=='dbl' else ((1.22,zb-.02,.03),(1.10,zb-.06,.02)): M.tube([(X(a),s*y,z),(X(b),s*y,z)],r,'grey',6)
     if kind=='lead':
-        unit(2.95,4.12); unit(4.22,5.5,'shell'); bay(5.55,6.5,1); unit(7.9,8.9,rings=True); unit(9.0,11.1,fans=True); bay(11.2,12.7,2); unit(12.8,14.3,'shell',louvre=False); bay(14.4,15.2,5); loops(X(18.55),1)
+        unit(2.95,4.12); unit(4.22,5.5,'shell'); bay(5.55,6.5,1); unit(7.9,8.9,rings=True); unit(9.0,11.1,fans=True); bay(11.2,12.7,2); unit(12.8,14.3,'shell',louvre=False); loops(X(18.55-EXT),1)
         xa,xb=X(7.85),X(6.55); M.box(xa,xb,-.98,.98,3.98,4.27,'lightgrey','white')          # air-conditioning unit: the white box of the roof
         M.box(xb-.30,xb-.04,-.90,.90,4.27,4.282,'dark','grille')
         if HI:
             for x in (xa+.42,xa+.84): M.box(x-.006,x+.006,-.98,.98,4.27,4.276,'lightgrey')
-        for dx,y in ((-1.15,.5),(-1.15,-.5),(-1.4,0),(1.0,.62),(1.2,-.55)): column(X(16.5)+dx,y)
-        M.tube(fillet([(X(16.5)-1.15,.5,4.45),(X(16.5)-1.15,-.5,4.45)],.1),.015,'metal',6); M.box(X(18.1),X(17.95),-.5,.5,3.98,4.2,'grey','lightgrey')
-        panto(M,X(16.5))
+        for dx,y in ((-1.15,.5),(-1.15,-.5),(-1.4,0),(.95,.62),(1.1,-.55)): column(X(16.5-EXT)+dx,y)
+        M.tube(fillet([(X(16.5-EXT)-1.15,.5,4.45),(X(16.5-EXT)-1.15,-.5,4.45)],.1),.015,'metal',6); M.box(X(18.1-EXT),X(17.95-EXT),-.5,.5,3.98,4.2,'grey','lightgrey')
+        panto(M,X(16.5-EXT))
         for d0,d1 in ((6.0,6.9),(7.1,9.0),(9.2,11.1),(11.3,12.9),(13.1,14.4)):            # under-floor boxes: smooth grey covers (photo of the bogie)
             M.box(X(d1),X(d0),-1.36,1.36,.32,.83,'grey')
             if HI:
                 for s in (1,-1): M.box(X(d1)+.04,X(d0)-.04,*sorted((s*1.36,s*1.366)),.36,.79,'dark','dark'); M.box(X(d1)+.07,X(d0)-.07,*sorted((s*1.366,s*1.37)),.39,.76,'grey')
     elif kind=='dbl':
-        for q in (lambda a,b:(a,b)),(lambda a,b:(L-b,L-a)): unit(*q(1.75,3.75),disc=True); bay(*q(.75,1.65),3)
+        x0=L/2-OPT['m']; e=OPT['m']-DBL/2; unit(1.75+e,3.75+e,disc=True); unit(L-3.75,L-1.75,disc=True); bay(.75,1.65,3); bay(L-1.65,L-.75,3)
         loops(X(.62),-1); loops(X(L-.62),1)
         for s in (1,-1):                  # thin light-grey strip at the foot of the low floor (photos of the profile)
-            y=lambda z:s*(1.36+(z-.24)/.61*.14+.004); M.sw([(-2.95,y(.25),.25),(2.95,y(.25),.25),(2.95,y(.36),.36),(-2.95,y(.36),.36)],'lightgrey',(0,s,-.2))
-        M.sw([(-2.85,-.60,4.306),(2.85,-.60,4.306),(2.85,.60,4.306),(-2.85,.60,4.306)],'lightgrey',(0,0,1))     # upper-deck roof: light plate, dark gutters
-        for s in (1,-1): M.sw([(-2.85,s*.62,4.275),(2.85,s*.62,4.275),(2.85,s*.74,4.268),(-2.85,s*.74,4.268)],'black',(0,0,1))
-        for x in (-1.9,-.95,0,.95,1.9): M.box(x-.006,x+.006,-.6,.6,4.306,4.311,'grey')
+            y=lambda z:s*(1.36+(z-.24)/.61*.14+.004); M.sw([(x0-2.95,y(.25),.25),(x0+2.95,y(.25),.25),(x0+2.95,y(.36),.36),(x0-2.95,y(.36),.36)],'lightgrey',(0,s,-.2))
+        M.sw([(x0-2.85,-.60,4.306),(x0+2.85,-.60,4.306),(x0+2.85,.60,4.306),(x0-2.85,.60,4.306)],'lightgrey',(0,0,1))     # upper-deck roof: light plate, dark gutters
+        for s in (1,-1): M.sw([(x0-2.85,s*.62,4.275),(x0+2.85,s*.62,4.275),(x0+2.85,s*.74,4.268),(x0-2.85,s*.74,4.268)],'black',(0,0,1))
+        for x in (-1.9,-.95,0,.95,1.9): M.box(x0+x-.006,x0+x+.006,-.6,.6,4.306,4.311,'grey')
     else:
         unit(.9,2.7,disc=True); bay(2.8,4.3,4); unit(4.4,6.9,'lightgrey',rings=True); bay(7.0,8.4,6); unit(8.5,10.4,louvre=False)
         loops(X(.6),-1); loops(X(L-.6),1)
@@ -1252,7 +1323,7 @@ def wheelset(n=20,disc='brass',web=None):        # disc: colour of the brake dis
 def shell(kind):
     """interior beyond 150 m: floor, ceiling, walls and ends of each saloon (the lights still have something to light)"""
     L=L_[kind]; X=lambda d:L/2-d; M=Mesh(); d0=JOINT if kind=='lead' else GAP; d1=L-GAP
-    parts=[(d0,DBL/2-MID,[(FL,CE)]),(DBL/2-MID,DBL/2+MID,[(LOW,CLG),(DECK,TOP)]),(DBL/2+MID,d1,[(FL,CE)])] if kind=='dbl' else [(d0,d1,[(FL,CE)])]
+    m=OPT['m']; parts=[(d0,m-MID,[(FL,CE)]),(m-MID,m+MID,[(LOW,CLG),(DECK,TOP)]),(m+MID,d1,[(FL,CE)])] if kind=='dbl' else [(d0,d1,[(FL,CE)])]
     for a,b,bx in parts:
         P=prof_at(kind,(a+b)/2)
         for z0,z1 in bx:

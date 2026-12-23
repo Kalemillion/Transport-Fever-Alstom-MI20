@@ -1,7 +1,8 @@
 import numpy as np
 PPM=212; W=4096; Z0,Z1=0.5,4.3; SH=int((Z1-Z0)*PPM)  # 805 px      # above the 128-170 px/m of the wiki TF3 (Guidelines > Texturing, "aim for") on purpose: the 4096 atlas stays the same size, and the maps halved to 2048 (mga, normal, glass) would fall to 85 px/m
 JOINT=1.7
-LEAD,DBL,SHT=19.25,14.33,11.335  # 2*19.25+3*14.33+2*11.335 = 104.16
+EXT=1.08      # whole-train photo (outils/photo/cotes_profil.py): the gangway 1-2 is 1.08 m nearer the lead car's rear door; cars 2 and 6 have a longer platform on that side
+LEAD,DBL,SHT=19.25-EXT,14.33,11.335  # DBL: car 4; cars 2 and 6: DBL+EXT. 2*18.17+2*15.41+14.33+2*11.335 = 104.16
 ROW={'leadL':0,'leadR':SH,'dbl':2*SH,'sht':3*SH}
 FRONT=(3100,3*SH)          # front face origin (y=-1.55, z=Z1)
 SW_Y=4*SH+20               # swatches
@@ -43,12 +44,18 @@ def xf(z): return float(_xf(min(max(z,NZ[0][0]),NZ[-1][0])))
 SEATCOL='bngr'
 def fab_uv(col,a,b): k=SEATCOL.index(col[-1]); return ((32+k*512+(a+1)/2*448)/2048,(1184-b*1152)/2048)   # a -1..1 across, b 0 (front of the cushion) .. 1 (top of the back)
 def shell_uv(a,b): return ((100+(a%1)*800)/2048,(1400+(b%1)*500)/2048)
-DOORS={'lead':[4.684,14.695],'dbl':[DBL/2-4.55,DBL/2+4.55],'sht':[SHT/2-3.48,SHT/2+3.48]}; DOORS['dblm']=DOORS['dbl']
+L_={'lead':LEAD,'dbl':DBL+EXT,'sht':SHT}
+DOORS={'lead':[4.684,14.695],'dblm':[DBL/2-4.55,DBL/2+4.55],'sht':[SHT/2-3.48,SHT/2+3.48]}
 DW=.825; DZ0,DZ1=1.15,3.21      # door opening 1.65 x 2.06 m (measured on the video); sill = floor, 1.15 m above the rail
-OPT={'mid':False}
+OPT={'mid':False,'m':DBL/2+EXT}      # m: middle of the saloons of the double-deck car at hand (not the middle of cars 2 and 6)
 MIDW=(DBL/2+1.60,DBL/2+3.00,.86,1.97)      # middle car (side -y, strip coordinates, heights): no lower window there; its own copy of the textures, painted plain over this box
-BOG={'lead':[3.78,16.55],'dbl':[DBL/2-5.3],'sht':[],'dblm':[]}      # own (motor) bogies; the end double-deck car has one, towards the lead car; the others stand on the Jakobs bogies of the short bellows
-PIV={'lead':[3.78,16.55],'dbl':[DBL/2-5.3,DBL-.05],'sht':[.05,SHT-.05],'dblm':[.05,DBL-.05]}      # points the game follows the track with (fake bogies): own bogies, else the ends at the Jakobs bogies
+BOG={'lead':[3.78,16.55-EXT],'sht':[],'dblm':[]}      # own (motor) bogies; the end double-deck car has one, towards the lead car; the others stand on the Jakobs bogies of the short bellows
+PIV={'lead':[3.78,16.55-EXT],'sht':[.05,SHT-.05],'dblm':[.05,DBL-.05]}      # points the game follows the track with (fake bogies): own bogies, else the ends at the Jakobs bogies
+def voiture(mid):
+    """sizes of 'dbl' for the car at hand: the middle one (car 4) or an end one (cars 2 and 6: EXT longer in front)"""
+    OPT['mid']=mid; e=0 if mid else EXT; OPT['m']=DBL/2+e; L_['dbl']=DBL+e; DOORS['dbl']=[DBL/2-4.55+e,DBL/2+4.55+e]
+    BOG['dbl']=[DBL/2-5.3+e]; PIV['dbl']=[DBL/2-5.3+e,DBL+e-.05]
+voiture(False)
 
 # transparent panes (d0,d1,z0,z1), d read on the texture strip (same d on both sides for 'lead')
 def _w(d,z0,z1,w): return (d-w/2,d+w/2,z0,z1)
@@ -56,17 +63,21 @@ LEADWIN=((7.4045,1.1922),(9.4561,1.2001),(11.1053,1.2116),(12.770,1.2198))     #
 DZL=3.358            # top of the leaves (outside): 15 cm over the lintel, on every car (side photo)
 DWK={'lead':.9335}   # end cars: wider leaves (side photo: 1.867 m)
 dwk=lambda k:DWK.get(k,DW)
-WIN={'lead':[_w(d,1.851,3.044,w) for d,w in LEADWIN]+[_w(17.4,2.45,3.1,.95),(2.03,2.36,2.28,3.06),(2.03,2.36,1.72,2.22)],
- 'dbl':[_w(DBL/2+x,3.02,3.84,1.15) for x in (-2.2,-.73,.73,2.2)]+[_w(DBL/2+x,1.0,1.85,1.15) for x in (-2.325,-.775,.775,2.325)]+[_w(x,2.45,3.1,.6) for x in (.95,DBL-.95)],
- 'sht':[_w(SHT/2+x,1.98,3.1,1.35) for x in (-1.70,0,1.70)]+[_w(x,2.45,3.1,.6) for x in (.8,SHT-.8)]}
+ENDW=.94; ENDX=1.02; ENDZ=(2.43,3.02); COURT=.43      # long end windows on both sides of the gangways 1-2 and 6-7 (measured on the whole-train photo), COURT: the others; ENDX: centre of the long one on the double-deck strip
+LEADEND=LEAD-1.57; LONGX=1.60      # centres of the long windows: lead car, cars 2 and 6
+WIN={'lead':[_w(d,1.851,3.044,w) for d,w in LEADWIN]+[_w(LEADEND,*ENDZ,ENDW),(2.03,2.36,2.28,3.06),(2.03,2.36,1.72,2.22)],
+ 'dblm':[_w(DBL/2+x,3.02,3.84,1.15) for x in (-2.2,-.73,.73,2.2)]+[_w(DBL/2+x,1.0,1.85,1.15) for x in (-2.325,-.775,.775,2.325)]+[_w(x,*ENDZ,COURT) for x in (.95,DBL-.95)],
+ 'sht':[_w(SHT/2+x,1.98,3.1,1.35) for x in (-1.70,0,1.70)]+[_w(x,*ENDZ,COURT) for x in (.8,SHT-.8)]}
 DOORWIN=(.19,.69,1.42,3.05)
 DWINK={'lead':(.22,.735,1.435,3.025)}
 dwin=lambda k:DWINK.get(k,DOORWIN)
 STICK={'lead':(2.385,2.645)}
 stick=lambda k:STICK.get(k,(2.45,2.71))   # from the door axis (photo of the open-air door: 16 cm from the joint, 16 cm under the lintel, 27 cm over the sill)
 def wins(kind,side):
-    L={'lead':LEAD,'dbl':DBL,'sht':SHT}[kind]
+    L=L_[kind]
+    if kind=='dbl' and not OPT['mid']: return [(a+EXT,b+EXT,c,d) for a,b,c,d in WIN['dblm'] if not (c==ENDZ[0] and a<2)]+[_w(LONGX,*ENDZ,ENDW)]
+    if kind=='dbl': kind='dblm'
     w=WIN[kind] if side>0 or kind=='lead' else [(L-b,L-a,c,d) for a,b,c,d in WIN[kind]]
-    if kind=='dbl' and OPT['mid'] and side<0: w=[q for q in w if not (q[3]<2 and q[0]<DBL/2-2.325<q[1])]      # middle car: the technical cabinet hides one lower window
+    if kind=='dblm' and side<0: w=[q for q in w if not (q[3]<2 and q[0]<DBL/2-2.325<q[1])]      # middle car: the technical cabinet hides one lower window
     return w
 MOT={'lead','sht'}      # power cars

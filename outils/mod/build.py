@@ -63,7 +63,7 @@ def hid(m):
 sv('wheelm',wheelset(web='brass')); sv('wheeln',wheelset(disc='black')); sv('bogie',bogie()); sv('bogie_j',bogie(True)); geo.HI=False; sv('wheelm_lod1',wheelset(12,web='brass')); sv('wheeln_lod1',wheelset(12,'black')); sv('bogie_lod1',bogie()); sv('bogie_j_lod1',bogie(True)); geo.HI=True; sv('headlights',lights(0)); sv('headlights_far',face.lights_far(0)); sv('tete_elec',face.elec_head()); sv('phare',face.lights_top()); sv('phare_far',face.lights_far(0,top=1)); sv('taillights_far',face.lights_far(1)); sv('led_tout_far',face.lights_far(0,1,face.WUV)); sv('led_tout',leds()); sv('taillights',lights(1))
 VERT=set(); PAGES={}; doors={}; seats={}; stand={}; labels={}; tot={}
 for k in list(L_)+['dblm']:
-    kg='dbl' if k=='dblm' else k; OPT['mid']=k=='dblm'      # the middle double-deck car: same geometry, technical cabinet, one lower window less
+    kg='dbl' if k=='dblm' else k; voiture(k=='dblm')      # the middle double-deck car: same geometry, technical cabinet, one lower window less
     for lod in (0,1,2):                  # 0 = near, 1 = light, 2 = far (one mesh)
         geo.HI=lod==0; m=body(kg,lod<2); sfx='' if lod==0 else '_lod1'
         if lod<2:
@@ -93,7 +93,7 @@ for k in list(L_)+['dblm']:
             for kk in (-1,1):
                 n=f'{k}_door{i+1}_{"lft" if side>0 else "rgt"}_{"a" if kk<0 else "b"}'
                 lf=leaf(kg,c,side,kk); sv(n,lf[0]); geo.NOSTICK=True; sv(n+'_c',leaf(kg,c,side,kk)[0]); geo.NOSTICK=False; sv(n+'_glass',lf[1]); lf[2].t and (keep(n+'_picto_ext',lf[2]),keep(n+'_picto_int',lf[3])); geo.HI and lf[2].t and VERT.add(n+'_picto'); lf[4].t and keep(n+'_anneau_ext',lf[4]); lf[5].t and keep(n+'_anneau_int',lf[5]); geo.HI and lf[4].t and VERT.add(n+'_anneau'); doors[k].append((n,side,kk))
-OPT['mid']=False; L_['dblm']=DBL      # from here on the middle double-deck car is a car of its own
+voiture(False); L_['dblm']=DBL      # from here on the middle double-deck car is a car of its own
 print('RAME',tot); EXPECT={'assis':342,'prioritaires':90,'ufr':4,'long':28,'court':20,'savoir':28}
 assert tot==EXPECT,(tot,EXPECT)
 # animations
@@ -275,8 +275,27 @@ def strip_light(mesh,tr,ln,st,day,r=4,vt=400):      # vt: off from that distance
     o={'angleMax':179,'angleMin':9,'backFaceLit':True,'color':[1,.95,.88],'fadeOutStart':min(600,vt*3//4),'invertMask':False,'length':ln,'lightId':'','mask':32,'meshId':mesh,'mode':'LIGHT','radius':r,'strength':st,'transf':tr,'type':'CYLINDRICAL','visibleFrom':-1,'visibleTo':vt}
     return [{**o,'fromTime':19,'toTime':7}]      # like the headlights: from 19 h to 7 h
 DIESEL=os.environ.get('DIESEL')=='1'        # test build: diesel engines, so it runs on lines without catenary (pantograph test)
+def par_niveau(lods):
+    """lods = [(nodes, from, to), ...]: a mesh already used closer gets its own copy per level (X_r1, X_r2...), which outils/mailles/alleger.py
+    then lightens to what that distance shows; the glazed panels of the commercial livery keep their name (rules below)"""
+    import copy
+    vus=set(); o=[]
+    for i,(kids,a,b) in enumerate(lods):
+        g=set()
+        def f(n):
+            n=dict(n)
+            if 'mesh' in n:
+                m=n['mesh'][4:-4]; g.add(m)
+                if m in vus and tris.get(m,0)>40 and m!='dbl_panfaces':
+                    for x in ([m,m+'_c'] if m+'_c' in tris and '_door' in m else [m]):
+                        for e in ('','.blob'): shutil.copy(f'{B}/msh/{x}.msh{e}',f'{B}/msh/{x}_r{i}.msh{e}')
+                    n['mesh']=f'msh/{m}_r{i}.msh'
+            if 'children' in n: n['children']=[f(c) for c in n['children']]
+            return n
+        o.append(([f(n) for n in kids],a,b)); vus|=g
+    return o
 TREE={}; MDS={}; SHS={}; SOUF={}                        # kept for the TF2 version
-XF=9.59                                 # front of the lead car's coupler: the face of its plate (the cone goes into the other's cup)
+XF=LEAD/2-.035                                 # front of the lead car's coupler: the face of its plate (the cone goes into the other's cup)
 for k,L in L_.items():
     nm,wt,pw,te,cap=INFO[k]
     SH=SHS[k]=-(XF-(L/2-GAP))/2 if k=='lead' else 0      # the lead car is moved back by SH: extent the same on both sides, front at the coupler, rear at the bellows
@@ -284,7 +303,7 @@ for k,L in L_.items():
         x='_lod1' if lod else ''; xi='_lod1' if inl else ''; IM='mat/mi20_int.mtl'
         ch=[node(f'{k}_body','lead_body_lod2' if sh and k=='lead' else f'{k}_body_lod{lod}'),node(f'{k}_interior',f'{k}_shell' if sh else f'{k}_interior{xi}',mat=IM)]+([] if not (not lod if led is None else led) else [node(f'{k}_led',f'{k}_led',mat='mat/mi20_led.mtl'),node(f'{k}_ledl',f'{k}_ledl',mat='mat/mi20_ledl.mtl')])+[node(f'{k}_screen',f'{k}_screen',mat='mat/mi20_screen.mtl')]      # light fittings up to 150 m only: the light they cast carries on (it hangs on the body)
         if not inl: ch+=[node(f'{k}_{n}',f'{k}_{n}',mat=f'mat/mi20_{n}.mtl') for n in ('seat','floor_a','floor_b')]
-        if k in ('dbl','dblm'): ch+=[node('dbl_panneaux','dbl_panneaux',mat=IM),node('dbl_panfaces','dbl_panfaces')]      # backs of the four coloured panels (trial livery)
+        if k in ('dbl','dblm'): ch+=[node('dbl_panneaux','dbl_panneaux',T(EXT/2 if k=='dblm' else 0),mat=IM),node('dbl_panfaces','dbl_panfaces',T(EXT/2 if k=='dblm' else 0))]      # backs of the four coloured panels (trial livery)
         for n,side,kk in doors[k]:
             s='lft' if side>0 else 'rgt'; q='a' if kk<0 else 'b'; Sd='left' if side>0 else 'right'
             ch.append(node(n,n,an={f'{op}_{w}':f'ani/{op}_{s}_{q}{"_lead" if k=="lead" else ""}.ani' for op in ('close','open') for w in ('all_doors',f'doors_{Sd}')},kids=([] if inl else [node(n+'_glass',n+'_glass',mat=GLASS)])+([] if inl else [node(f'{n}_picto_{f_}',f'{n}_picto_{f_}',t=T(*hide(k,CEN.get(f'{n}_picto_{f_}',np.zeros(3)))),mat='mat/mi20_picto.mtl',an={f'{op}_{w}':f'ani/{n}_picto_{f_}_{op}.ani' for op in ('close','open') for w in ('all_doors',f'doors_{Sd}')}) for f_ in ('ext','int')]*(n+'_picto' in VERT)+[node(f'{n}_anneau_{f_}',f'{n}_anneau_{f_}',t=T(*hide(k,CEN.get(f'{n}_anneau_{f_}',np.zeros(3)))),mat='mat/mi20_vert.mtl',an={f'{op}_{w}':f'ani/{n}_anneau_{f_}_{op}.ani' for op in ('close','open') for w in ('all_doors',f'doors_{Sd}')}) for f_ in ('ext','int')]*(n+'_anneau' in VERT))))
@@ -319,7 +338,7 @@ for k,L in L_.items():
         far+=[node('phare','phare_far',mat='mat/mi20_phare.mtl',an={f'front_forward_parts_{o}':f'{sh}front_forward_parts_{o}.ani' for o in ('off','on')})]
         far+=[node('headlights','headlights_far',mat='mat/mi20_headlights.mtl',an={f'front_forward_parts_{o}':f'{sh}front_forward_parts_{o}.ani' for o in ('off','on')},kids=[node('pyramide','led_tout_far',mat='mat/mi20_feux.mtl')]),
               node('taillights','taillights_far',mat='mat/mi20_arriere.mtl',an={f'back_backward_parts_{o}':f'{sh}back_backward_parts_{o}.ani' for o in ('off','on')},kids=[node('pyramide','led_tout_far',mat='mat/mi20_pyr_arr.mtl')])]
-    TREE[k]=[(ch,0,60),(chm,60,150),(ch1,150,400),(far,400,1600)]
+    TREE[k]=par_niveau([(ch,0,25),(ch,25,60),(chm,60,150),(ch1,150,400),(far,400,1600)])
     z1=5.9 if k=='lead' else 4.33
     md={'availability':{'yearFrom':2029,'yearTo':0},'cost':{'price':-1},
      'description':{'description':Raw('_("%s")'%DESC),'name':Raw('_("%s")'%nm)},
@@ -333,12 +352,13 @@ for k,L in L_.items():
     md.setdefault('labelList',{'labels':[]})['labels']+=[tr_({'verticalAlignment':'CENTER','childId':f'{k}_interior','color':[.2,.1,.5],**l}) for l in labels[k]]
     md['landVehicle']={'brakeDeceleration':2.5,'engines':[{'power':pw,'tractiveEffort':te,'type':'DIESEL' if DIESEL else 'ELECTRIC'}] if pw else [],'friction':.02,'topSpeed':33.333,'weightEmpty':wt,'weightMaxPayload':cap*70}
     # the LED strips are the only light of the cabin: each light source lies on a strip, looking down; weak at night, reinforced by day
-    strips=[(0,.70,3.50,L-2),(0,-.70,3.50,L-2)] if k not in ('dbl','dblm') else [(x_,y_,z_,l_) for y_ in (1,-1) for x_,y_,z_,l_ in ((4.9,.70*y_,3.50,3.4),(-4.9,.70*y_,3.50,3.4),(0,.50*y_,4.20,5.6),(0,.88*y_,2.20,5.6))]
+    xm_=-EXT/2 if k=='dbl' else 0      # middle of the saloons
+    strips=[(0,.70,3.50,L-2),(0,-.70,3.50,L-2)] if k not in ('dbl','dblm') else [(x_,y_,z_,l_) for y_ in (1,-1) for x_,y_,z_,l_ in ((4.9,.70*y_,3.50,L-10.93),(xm_-4.9,.70*y_,3.50,3.4),(xm_,.50*y_,4.20,5.6),(xm_,.88*y_,2.20,5.6))]
     md['lightSourceList']={'lights':[L_o for day,st in ((False,.38),) for x,y,z,ln in strips for L_o in strip_light(f'{k}_body',[1,0,0,0,0,0,-1,0,0,1,0,0,x,y,z,1],ln,st,day)]}
     if k=='lead':
         md['lightSourceList']['lights']+=[{'angleMax':25,'angleMin':5,'color':[1,.926,.8],'fromTime':18,'invertMask':True,'lightId':'','mask':0,'meshId':'headlights','mode':'LIGHT','radius':25,'strength':2,'toTime':7,'transf':[.984807,0,-.173648,0,0,1,0,0,.173648,0,.984807,0,L/2-.3,y,1.87,1],'type':'SPOT','visibleFrom':-1,'visibleTo':1600} for y in (-1.18,1.18)]
     md['maintenance']={'lifespan':29220,'runningCosts':-1}
-    md['railVehicle']={'config':{'axles':ax,'fakeBogies':[[{'group':'RootNode','offset':0,'position':L/2-d+SH} for d in PIV[k]]]*4}}      # one set per lod (the cars have four: 0-60, 60-150, 150-400, 400-1600 m), as the game's own Jakobs train (tgv_duplex, three lods)
+    md['railVehicle']={'config':{'axles':ax,'fakeBogies':[[{'group':'RootNode','offset':0,'position':L/2-d+SH} for d in PIV[k]]]*5}}      # one set per lod (the cars have five: 0-25, 25-60, 60-150, 150-400, 400-1600 m), as the game's own Jakobs train (tgv_duplex, three lods)
     st=[{'animation':'sitting','group':f'{k}_interior','transf':[fx,fy,0,0,-fy,fx,0,0,0,0,1,0,x,y,z,1]} for x,y,z,fx,fy in seats[k]]      # relative to a node of RootNode, which already carries SH
     st+=[{'animation':'idle','group':f'{k}_interior','transf':[.95*fx,.95*fy,0,0,-.95*fy,.95*fx,0,0,0,0,.95,0,x,y,z,1]} for x,y,z,fx,fy in stand[k]]
     if k=='lead': st.append({'animation':'driving_upright','crew':True,'group':'conducteur','transf':T(0,0,-1.15)})      # seat 1.15 m under the pivot: the camera mod puts its cab view 1.15 m above the seat, i.e. at 2.50 m      # RootNode, not headlights: that node is scaled to 0 at the rear end (front_forward_parts_off), and a camera placed on the driver seat (Cockpit & Advanced Camera Views, mod.io 6594891) then gets a NaN position and the game crashes
@@ -356,7 +376,7 @@ for k,L in L_.items():
     MD=lambda md,flt=lambda n:n,x=[]:data({'boundingInfo':{'bbMax':[L/2,1.75,z1],'bbMin':[-L/2,-1.75,0]},
      'collider':{'params':{'halfExtents':[L/2,1.5,2.16]},'transf':T(SH,0,2.16),'type':'BOX'},
      'lods':[{'node':{'children':flt(c),'name':'RootNode','transf':T(SH)},'visibleFrom':a,'visibleTo':b} for c,a,b in
-             ((ch+x,0,60),(chm+x,60,150),(ch1,150,400),(far,400,1600))],
+             [(c_+(x if i_<3 else []),a_,b_) for i_,(c_,a_,b_) in enumerate(TREE[k])]],
      'metadata':md,'version':2})
     # car number low on both sides (photo of the driver's screen: 59001-1 to 59001-6, 59002-7): the cars that share a model
     # (1 and 7, 2 and 6, 3 and 5) get a model each, the same but for this label
@@ -432,7 +452,7 @@ smd={'availability':{'yearFrom':2029,'yearTo':0},'cost':{'price':-1},'descriptio
  'landVehicle':{'brakeDeceleration':2.5,'engines':[],'friction':.02,'topSpeed':33.333,'weightEmpty':500,'weightMaxPayload':0},
  'lightSourceList':{'lights':[L_o for day,st in ((False,.3),) for e_ in (1,-1) for L_o in strip_light('souf_cadre',[1,0,0,0,0,-e_,0,0,0,0,-e_,0,0,e_*1.1,2.45,1],.6,st,day,3,800)]},      # 800 m: the far block of the bellows keeps its lit frame (interior lights of the game's trains: 800 m)      # strips of the gangway frames
  'maintenance':{'lifespan':29220,'runningCosts':-1},
- 'railVehicle':{'config':{'axles':[],'fakeBogies':[[{'group':'RootNode','offset':0,'position':p} for p in (.25,-.25)]]*3}},
+ 'railVehicle':{'config':{'axles':[],'fakeBogies':[[{'group':'RootNode','offset':0,'position':p} for p in (.25,-.25)]]*4}},
  'seatProvider':{'crewModels':[],'drivingLicense':'RAIL','seats':[]},
  'soundConfig':{'soundSet':{'name':MODID+'::/vehicle/train/mi20/sound/mi20_souf.snd'}},
  'transformatorConfig':{'skipFromLod':2,'transformator':{'name':MODID+'::/vehicle/train/mi20/girouette/mi20_girouette.trf'}},
@@ -446,7 +466,8 @@ for n,front,rear in (('souf','lead','dbl'),('souf2','dbl','sht'),('souf3','dblm'
     fm=geo.Mesh(); xa_,xb_=sorted((jend(rear,-1,0,SG[n])[0],jend(front,1,0,SG[n])[0])); xm_=(xa_+xb_)/2      # far away: a plain dark block (carries the lights of the frame)
     fm.box(xa_-xm_,xb_-xm_,-1.30,1.30,.95,3.95,'bellow')
     sv(f'soufflet_far_{n}',fm)
-    SOUF[n]=lods_=([{'node':{'children':sch(n,x),'name':'RootNode','transf':T()},'visibleFrom':a,'visibleTo':b} for x,a,b in (('',0,60),('_lod1',60,400))]+[{'node':{'children':[node('souf_cadre',f'soufflet_far_{n}',T(float(((jend(rear,-1,0,SG[n])+jend(front,1,0,SG[n]))/2)[0])),mat='mat/mi20_int.mtl')],'name':'RootNode','transf':T()},'visibleFrom':400,'visibleTo':1600}])
+    SOUF[n]=lods_=([{'node':{'children':sch(n,x),'name':'RootNode','transf':T()},'visibleFrom':a,'visibleTo':b} for x,a,b in (('',0,25),('',25,60),('_lod1',60,400))]+[{'node':{'children':[node('souf_cadre',f'soufflet_far_{n}',T(float(((jend(rear,-1,0,SG[n])+jend(front,1,0,SG[n]))/2)[0])),mat='mat/mi20_int.mtl')],'name':'RootNode','transf':T()},'visibleFrom':400,'visibleTo':1600}])
+    for l_,(c_,_a,_b) in zip(lods_,par_niveau([(l_['node']['children'],l_['visibleFrom'],l_['visibleTo']) for l_ in lods_])): l_['node']['children']=c_
     md_=smd if n=='souf' else {**smd,'lightSourceList':{'lights':[]},'railVehicle':{'config':{'axles':['souf2_w1','souf2_w2'],'fakeBogies':smd['railVehicle']['config']['fakeBogies']}}}
     wr(f'{B}/mi20_{n}.mdl',data({'boundingInfo':{'bbMax':[.8,2.2,4.2],'bbMin':[-.8,-2.2,0]},'collider':{'params':{'halfExtents':[SG[n],1.5,2]},'transf':T(0,0,2.1),'type':'BOX'},'lods':lods_,'metadata':{**md_,'extent':{'bbMax':[SG[n],1.5,4.05],'bbMin':[-SG[n],-1.5,0]}},'version':2}))
 # destination display
@@ -472,10 +493,10 @@ for f in sorted(os.listdir(f'{B}/mat')):
 for k in ('lead','dbl','sht','dblm','lead7','dbl6','sht5'):
     t=open(f'{B}/mi20_{k}.mdl',encoding='utf8').read(); kd='dbl' if k=='dblm' else k.rstrip('0123456789')
     for m_ in CM: t=t.replace(f'"mat/{m_}.mtl"',f'"mat/{m_}_c.mtl"')
-    t=re.sub(r'"msh/('+kd+r'_door\d_(?:lft|rgt)_[ab])\.msh"',r'"msh/\1_c.msh"',t)
+    t=re.sub(r'"msh/('+kd+r'_door\d_(?:lft|rgt)_[ab])(_r\d)?\.msh"',r'"msh/\1_c\2.msh"',t)
     t=re.sub(r'\{\s*materials = \{[^}]*\},\s*mesh = "msh/dbl_panneaux\.msh",\s*name = "dbl_panneaux",\s*transf = \{[^}]*\},\s*\},\s*','',t)      # no coloured panels
     t=re.sub(r'materials = \{ "mat/mi20_c\.mtl", \},(\s*)mesh = "msh/dbl_panfaces\.msh"',r'materials = { "mat/mi20_glass_c.mtl", },\1mesh = "msh/dbl_panfaces.msh"',t)      # their place: windows
-    i_=t.index('visibleFrom ='); t=t[:i_]+re.sub(r'\{\s*materials = \{[^}]*\},\s*mesh = "msh/dbl_panfaces\.msh",\s*name = "dbl_panfaces",\s*transf = \{[^}]*\},\s*\},\s*','',t[i_:])      # windows without glass from LOD1 on, like the others (lods are written in order: the first visibleFrom closes lod 0)
+    i_=t.index('visibleFrom =',t.index('visibleFrom =')+9); t=t[:i_]+re.sub(r'\{\s*materials = \{[^}]*\},\s*mesh = "msh/dbl_panfaces\.msh",\s*name = "dbl_panfaces",\s*transf = \{[^}]*\},\s*\},\s*','',t[i_:])      # windows without glass from LOD1 on, like the others (lods are written in order: the second visibleFrom closes the last glazed lod, 25-60 m)
     t=t.replace(DESC,CDESC); t=t.replace(f'name = _("{NAME_KEY}")',f'name = _("{CNAME}")')
     wr(f'{B}/mi20c_{k}.mdl',t)
 for f_ in ('m_albedo','cm_albedo','m_metal_gloss_ao','m_normal'): shutil.copy(f'{TEX}/mi20{f_}.dds',f'{B}/mat/tex/mi20{f_}.dds')      # middle car: its own textures, without the lower window it never had
@@ -529,6 +550,9 @@ for k in L_:
     for e in ('','.blob'):
         p=f'{B}/msh/{k}_lod1.msh'+e
         if os.path.exists(p): os.remove(p)
+VENV=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','..','.venv-mailles','Scripts','python.exe')      # Embree + meshoptimizer, see outils/mailles/LISEZMOI.md
+if os.environ.get('SANS_ALLEGER')!='1':
+    import subprocess; subprocess.run([VENV,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','mailles','alleger.py'),B,TEX],check=True,env={**os.environ,'PYTHONUTF8':'1'})
 index()
 for k in L_: print(k,'triangles',[sum(tris[n] for n in (f'{k}_body_lod{l}',f'{k}_interior'+x,f'{k}_glass',f'{k}_led',f'{k}_screen')+(() if l else (f'{k}_seat',f'{k}_floor_a',f'{k}_floor_b')))+2*tris['bogie'+x]+4*tris['wheelm'+x]+sum(tris[n]+tris[n+'_glass'] for n,_,_ in doors[k]) for l,x in ((0,''),(1,'_lod1'))],tris[f'{k}_far'])
 

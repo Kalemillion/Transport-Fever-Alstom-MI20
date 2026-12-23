@@ -125,7 +125,7 @@ def commercial(n,cm,far=False):
     if 'materials' in n:
         n['materials']=[f'{P}/{os.path.basename(m)[:-4]}_c.mtl' if m.startswith(P) and os.path.basename(m)[:-4] in cm else m for m in n['materials']]
         if n.get('name')=='dbl_panfaces': n['materials']=[f'{P}/mi20_glass_c.mtl']
-    if re.match(r'.*_door\d_(lft|rgt)_[ab]$',n.get('mesh','')[:-4]): n['mesh']=n['mesh'][:-4]+'_c.msh'
+    if re.match(r'.*_door\d_(lft|rgt)_[ab](_r\d)?$',n.get('mesh','')[:-4]): n['mesh']=re.sub(r'(_r\d)?\.msh$',r'_c\1.msh',n['mesh'])
     if 'children' in n: n['children']=[c for c in (commercial(c,cm,far) for c in n['children']) if c]
     return n
 def export(g,OUT):
@@ -146,7 +146,7 @@ def export(g,OUT):
         lods=[]; cfg=[]; ix=None
         for i_,(kids,a,b,sh) in enumerate(lods_src):
             root={'children':[c for c in (conv(c,B) for c in kids) if c],'name':'RootNode','transf':T(sh)}
-            if cm: root=commercial(root,CM,i_>0)
+            if cm: root=commercial(root,CM,i_>1)
             if wrap: root=wrap(root)
             N=flat(root); nm=[n['name'] for n in N]; collect(N); c=copy.deepcopy(none); cfgf(c,nm,N)
             lods.append({'node':root,'static':False,'visibleFrom':a,'visibleTo':b}); cfg.append(c); ix=ix or nm

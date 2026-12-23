@@ -156,7 +156,7 @@ def lead(row,flip):
     s.poly([(5.98,3.636)]+arc(6.38,-1,False)+arc(12.90,1,True)+[(13.30,3.636)],PINK)
     s.textbox("MI20, le nouveau RER B - Train d’essai",6.491,12.770,3.352,3.573,WHITE)
     for d,w in LEADWIN: s.window(d,1.851,3.044,w,m=.085)
-    s.window(17.4,2.45,3.1,.95)
+    s.window(LEADEND,*ENDZ,ENDW)
     o0,o1=7.098,12.225      # Île-de-France Mobilités: pictogram, word, 'mobilités', in reading order on both sides (measured again on the side photo, windows as the scale)
     for n_,u0,u1,z0,z1,c_ in (('Logo_IdFMobilites:picto',0,.425,1.215,1.644,None),('Logo_IdFMobilites:word',.532,3.639,1.222,1.672,None),('Logo_IdFMobilites:mob',3.745,5.127,1.231,1.508,WHITE)):      # heights from the native proportions of the SVG
         a_,b_=(o1-u1,o1-u0) if s.f else (o0+u0,o0+u1); s.boxpaste(n_,a_,b_,z0,z1,c_)
@@ -178,17 +178,17 @@ def lead(row,flip):
     s.ends(False)
 lead('leadL',False); lead('leadR',True)
 d=Strip('dbl',DBL); d.base(); m=DBL/2
-for k,x in enumerate(DOORS['dbl']): d.door(x,k==0)
+for k,x in enumerate(DOORS['dblm']): d.door(x,k==0)
 for x,t,c,l in((-2.2,'performant',(158,52,140),(214,74,40)),(-.73,'accessible',(86,64,180),(92,40,140)),(.73,'confortable',(214,108,44),(222,168,36)),(2.2,'fiable',(52,128,84),(70,150,52))): d.window(m+x,3.02,3.84,1.15,c,t,low=l)      # colours of the photos: the lower band differs
 for x in(-2.325,-.775,.775,2.325): d.window(m+x,1.0,1.85,1.15)
 d.logo(m-2.655,2.45,5.45,.18,(30,30,34))
-for x in(.95,DBL-.95): d.window(x,2.45,3.1,.6)
+for x in(ENDX,DBL-ENDX): d.window(x,*ENDZ,ENDW)      # at both ends of the strip; the small windows read the short car's strip (geo.suv_end)
 d.ends()
 s=Strip('sht',SHT); s.base(); m=SHT/2
 for k,x in enumerate(DOORS['sht']): s.door(x,k==1)
 for x in(-1.70,0,1.70): s.window(m+x,1.98,3.10,1.35)      # three windows between the doors (photo)
 s.logo(m-1.95,1.48,3.9,.28,WHITE)
-for x in(.8,SHT-.8): s.window(x,2.45,3.1,.6)
+for x in(.8,SHT-.8): s.window(x,*ENDZ,COURT)
 s.ends()
 # front face
 fx,fy=FRONT; X=lambda y:fx+(y+1.55)*PPM; Y=lambda z:fy+(Z1-z)*PPM
