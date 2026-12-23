@@ -77,7 +77,7 @@ Reference: https://wiki.transportfever3.com/doku.php?id=modding:general:guidelin
 | DDS with mipmaps, power of 2 | requirement | 22/22 compliant | Compliant | — |
 | UTF-8 without BOM | requirement | 0 BOM, 0 non-UTF-8 files | Compliant | — |
 | Lower-case names, no spaces or special characters | requirement | compliant; the icons' `@2x` = Model Editor convention | Compliant | — |
-| No executables, no source / temporary files | requirement | .lua, .json, .mdl, .msh, .dds, .tga, .ttf; 2 × `ofl.txt` (font licence, to be supplied under the OFL) | Compliant | — |
+| No executables, no source / temporary files | requirement | .lua, .json, .mdl, .msh, .dds, .tga; no font (the game only accepts Lato and Noto for labels, others crash it) | Compliant | — |
 | Size ≤ 500 MB | requirement | 128 MB | Compliant | — |
 | `severityRemove` set in mod.json | requirement | `"Warning"` | Compliant | — |
 | .wav 16-bit / 48 kHz | requirement | no .wav | N/A | — |

@@ -77,7 +77,7 @@ Référence : https://wiki.transportfever3.com/doku.php?id=modding:general:guide
 | DDS avec mipmaps, puissance de 2 | exigence | 22/22 conformes | Conforme | — |
 | UTF-8 sans BOM | exigence | 0 BOM, 0 fichier non UTF-8 | Conforme | — |
 | Noms en minuscules, sans espace ni caractère spécial | exigence | conforme ; `@2x` des icônes = convention du Model Editor | Conforme | — |
-| Pas d'exécutable, pas de fichier source / temporaire | exigence | .lua, .json, .mdl, .msh, .dds, .tga, .ttf ; 2 × `ofl.txt` (licence des polices, à fournir selon l'OFL) | Conforme | — |
+| Pas d'exécutable, pas de fichier source / temporaire | exigence | .lua, .json, .mdl, .msh, .dds, .tga ; aucune police (le jeu n'accepte que Lato et Noto pour les textes, les autres le font planter) | Conforme | — |
 | Taille ≤ 500 Mo | exigence | 128 Mo | Conforme | — |
 | `severityRemove` défini dans mod.json | exigence | `"Warning"` | Conforme | — |
 | .wav 16 bits / 48 kHz | exigence | aucun .wav | N/A | — |

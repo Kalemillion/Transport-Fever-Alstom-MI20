@@ -441,7 +441,7 @@ def interior(kind,I,E,SC,X,d0,d1):
                 I.sw([q(p0,w+.022,0),q(p1,w+.022,0),q(p1,w,.056),q(p0,w,.056)],'ceil',(nx,ny,-.5))
             for p,o,k in ((P[0],1,'a'),(P[-1],-1,'b')):
                 if k not in loop: u=sw_uv('ceil'); I.poly([q(p,w+.022,0),q(p,w,.056),q(p,0,0)],[u[:2],(u[2],u[1]),u[2:]],(o,0,0))
-    FONT='fonts/doto.ttf'                 # dotted font of the displays (Doto, SIL OFL), in vehicle/train/mi20/fonts/: label fonts are read from the folder of the model
+    # no font on the labels: the game supports only its own Lato and Noto there, any other font can crash it (wiki, resource type mdl, labelList)
     def label(o,ex,ey,w,h,sc=.005,e=.012,**kw):    # NEXT_STOP text, o = bottom-left corner, ex / ey = reading and upward directions
         n=np.cross(ex,ey); o=np.add(o,n*e)
         LB.append({'type':'NEXT_STOP','fitting':'SCALE','alignment':'CENTER',**kw,'size':[w/sc,h/sc],'transf':[float(v) for a in (ex,ey,n) for v in (*np.multiply(a,sc),0)]+[float(v) for v in o]+[1]})
@@ -667,12 +667,12 @@ def interior(kind,I,E,SC,X,d0,d1):
             I.box(X(d+.62),X(d+.56),*sorted((s*.78,s*1.36)),FL+.05,FL+1.25,'shell'); I.box(X(d+.56),X(d+.50),*sorted((s*.86,s*1.28)),FL+.55,FL+1.2,'seat_n'); N['ufr']+=1
     for c in DOORS[kind]:                 # displays above the doors: the game's own texts, the same on every car: line name (large), next stop (below)
         for s in (1,-1):
-            label((X(c)+s*.50,s*(PY_+.002),3.602),(-s,0,0),(0,0,1),1.00,.115,.0025,.004,font=FONT,type='LINE_NAME',color=[1,1,.95],childId=f'{kind}_body',renderMode='EMISSIVE',alphaMode='CUTOUT')
-            label((X(c)+s*.50,s*(PY_+.002),3.545),(-s,0,0),(0,0,1),1.00,.048,.0025,.004,font=FONT,color=[1,1,.95],childId=f'{kind}_body',renderMode='EMISSIVE',alphaMode='CUTOUT')
+            label((X(c)+s*.50,s*(PY_+.002),3.602),(-s,0,0),(0,0,1),1.00,.115,.0025,.004,type='LINE_NAME',color=[1,1,.95],childId=f'{kind}_body',renderMode='EMISSIVE',alphaMode='CUTOUT')
+            label((X(c)+s*.50,s*(PY_+.002),3.545),(-s,0,0),(0,0,1),1.00,.048,.0025,.004,color=[1,1,.95],childId=f'{kind}_body',renderMode='EMISSIVE',alphaMode='CUTOUT')
     if kind=='lead':                      # front destination display, in its pocket behind the glass above the windscreen (face.py: y +-.965, z 3.075 to 3.38, back at 1.20 from the front):
         # line badge (LINE_NAME, up to 4 characters, held to the left) on the left, destination (NEXT_STOP) on the right; content/mod.script.lua makes them show badge and terminus
-        label((X(1.20),-.93,3.105),(0,1,0),(0,0,1),.40,.245,.0025,.006,type='LINE_NAME',alignment='LEFT',font=FONT,color=[1,1,.95],childId=f'{kind}_body',renderMode='EMISSIVE',alphaMode='CUTOUT')
-        label((X(1.20),-.50,3.105),(0,1,0),(0,0,1),1.43,.245,.0025,.006,font=FONT,color=[1,1,.95],childId=f'{kind}_body',renderMode='EMISSIVE',alphaMode='CUTOUT')
+        label((X(1.20),-.93,3.105),(0,1,0),(0,0,1),.40,.245,.0025,.006,type='LINE_NAME',alignment='LEFT',color=[1,1,.95],childId=f'{kind}_body',renderMode='EMISSIVE',alphaMode='CUTOUT')
+        label((X(1.20),-.50,3.105),(0,1,0),(0,0,1),1.43,.245,.0025,.006,color=[1,1,.95],childId=f'{kind}_body',renderMode='EMISSIVE',alphaMode='CUTOUT')
     wl(d1-.03,1,PROF_S,FL,CE,'interior',GH_)
     gangway(d1-.03,1)
     if kind!='lead': gangway(d0+.03,-1)

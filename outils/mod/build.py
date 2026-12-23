@@ -452,7 +452,7 @@ for n,front,rear in (('souf','lead','dbl'),('souf2','dbl','sht'),('souf3','dblm'
 # destination display
 gd=B+'/girouette'; os.makedirs(gd+'/msh',exist_ok=True); SRC=os.path.join(os.path.dirname(os.path.abspath(__file__)),'girouette')
 for f in os.listdir(SRC):
-    if not f.endswith('.ttf') and f not in('doto.json','build_codes.py','copies.json','mod.script.lua','doto.ttf') and not f.startswith('__'): shutil.copy(f'{SRC}/{f}',gd)
+    if not f.endswith('.ttf') and f not in('doto.json','build_codes.py','copies.json','mod.script.lua','ofl.txt') and not f.startswith('__'): shutil.copy(f'{SRC}/{f}',gd)
 wr(f'{B}/mat/mi20_num.mtl',open(f'{B}/mat/mi20_glass.mtl').read().replace('tex/mi20_glass.dds','tex/mi20_num.dds').replace('tex/mi20_metal_gloss_ao.dds','tex/mi20_floor_mga.dds').replace('tex/mi20_normal.dds','tex/mi20_flat.dds'))      # painted car numbers
 _t=open(f'{B}/mat/mi20_num.mtl').read(); _n=re.sub(r'\n\s*disableDepthAndNormalWrite = true,','',_t).replace('cutout = false','cutout = true').replace('sorted = true','sorted = false'); assert _n.count('cutout = true')==1 and 'sorted = false' in _n and 'disableDepth' not in _n
 wr(f'{B}/mat/mi20_num.mtl',_n)      # numbers: alpha cutout, not blended (no sorting), as the game's own cutout materials (wiki TF3, best practice: no transparency from LOD1 on)
@@ -499,9 +499,7 @@ PUB3=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','publicat
 with open(MOD+'/strings.json','w',encoding='utf8',newline='\n') as f_: json.dump(STRINGS,f_,ensure_ascii=False,indent='\t')
 for f_ in ('mod.json','strings.json'): shutil.copy(os.path.join(PUB3,f_),MOD+'/'+f_)
 shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)),'girouette','mod.script.lua'),MOD+'/content/mod.script.lua')      # labels at load time
-os.makedirs(B+'/fonts',exist_ok=True)      # dotted font of the displays (Doto, SIL OFL): label fonts are read from the folder of the models
-shutil.copy(os.path.join(gsrc,'doto.ttf'),B+'/fonts/doto.ttf'); [shutil.copy(os.path.join(gsrc,f'mi20_plaque_{n}.ttf'),B+f'/fonts/mi20plaque{n}.ttf') for n in (1,2,3,4)]      # lower case, as mod.io serves them      # plate behind a badge of n characters
-shutil.copy(os.path.join(gsrc,'ofl.txt'),B+'/fonts/ofl.txt')
+# no font in the mod: the labels use the game's own (another one can crash it, see geo.py); doto.ttf and mi20_plaque_*.ttf stay in the sources only
 #wr(MOD+'/mod.json',json.dumps({"modId":MODID,"revision":3,"runScript":{"fileName":MODID+"::/mod.script@runFn"},"severityAdd":"None","severityRemove":"Warning"},indent=4))      # replaced by publication/tpf3/mod.json
 # mod.io page texts of TF3 (name, author, summary, multilingual description, tags): the user's published texts, copied as is
 os.makedirs(MOD+'/_metadata',exist_ok=True); shutil.copy(os.path.join(PUB3,'modinfo.json'),MOD+'/_metadata/modinfo.json')
